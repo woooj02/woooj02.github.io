@@ -509,15 +509,15 @@
     {
       "id": "mlflow-27287",
       "title": "Record streaming chat completions in mlflow.groq.autolog() traces",
-      "kicker": "mlflow/mlflow · Open PR",
-      "summary": "Open PR: record streaming chat completions in Groq autolog traces.",
-      "description": "Reported that Groq autolog recorded a raw <groq.Stream object> as the span output for streaming completions (#27075), filed the feature request (#27233), and opened the PR that adds streaming trace support.",
+      "kicker": "mlflow/mlflow · Merged Nov 25, 2026",
+      "summary": "Upstream feature: Groq autolog now traces streaming chat completions.",
+      "description": "Reported that Groq autolog recorded a raw <groq.Stream object> as the span output for streaming completions (#27075), filed the feature request (#27233), and built streaming trace support: the span stays open until the stream is consumed, then records the reassembled response and token usage. Approved by two maintainers and merged into master (Nov 2026).",
       "tags": [],
       "categories": [
         "Open Source"
       ],
-      "color": "#121212",
-      "status": "Open PR",
+      "color": "#0f62fe",
+      "status": "Merged",
       "repo": "mlflow/mlflow",
       "github": "https://github.com/mlflow/mlflow/pull/27287",
       "githubLabel": "View PR",

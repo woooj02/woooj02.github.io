@@ -60,7 +60,7 @@ const children = [
   line([tr(
     "AI Engineer who builds AI agent systems and runs them in production on servers I administer. My content " +
     "pipeline has published 265 videos across 4 channels since May 2026 with 97% of runs succeeding, unattended; " +
-    "Shayaak is live on the web and the iOS App Store; and I have a fix merged into MLflow. Every build ships with " +
+    "Shayaak is live on the web and the iOS App Store; and I have two PRs merged into MLflow. Every build ships with " +
     "evaluation suites, code-enforced guardrails around the model, human approval for risky actions, and alerting " +
     "that reaches a person. B.S. Computer Science (GPA 3.59), University of Colorado Denver; U.S. citizen in Aurora, CO."
   )], 60),
@@ -142,7 +142,7 @@ const children = [
   ]),
   ...project("Open Source", "MLflow Tracing", "Python, MLflow autolog, Mistral SDK, Groq SDK, pytest", [
     "Diagnosed an MLflow bug where mistral.autolog() silently dropped tool definitions from traces and authored the " +
-    "fix with a regression test, merged into MLflow (PR #26959, Nov 2026); opened PR #27287 adding Groq streaming traces.",
+    "fix with a regression test, merged into MLflow (PR #26959, Nov 2026); also merged PR #27287 adding Groq streaming traces.",
   ]),
 
   sectionHeader("Experience"),

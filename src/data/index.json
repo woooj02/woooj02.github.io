@@ -524,6 +524,40 @@
       "short": "MLflow: Groq streaming traces"
     },
     {
+      "id": "mlflow-28142",
+      "title": "Record chat.stream() / chat.stream_async() calls in mlflow.mistral.autolog() traces",
+      "kicker": "mlflow/mlflow · Merged Dec 7, 2026",
+      "summary": "Upstream feature: Mistral autolog now traces streaming chat calls.",
+      "description": "Found that MLflow's Mistral autolog did not trace streaming calls at all, filed the feature request (#28039), and added sync and async streaming traces that record the reassembled response and token usage, verified against mistralai 1.10.0 and 2.10.1. Approved and merged by a maintainer (Dec 2026).",
+      "tags": [],
+      "categories": [
+        "Open Source"
+      ],
+      "color": "#0f62fe",
+      "status": "Merged",
+      "repo": "mlflow/mlflow",
+      "github": "https://github.com/mlflow/mlflow/pull/28142",
+      "githubLabel": "View PR",
+      "short": "MLflow: Mistral streaming traces"
+    },
+    {
+      "id": "mlflow-28607",
+      "title": "Record async Groq calls in mlflow.groq.autolog() traces",
+      "kicker": "mlflow/mlflow · Merged Dec 11, 2026",
+      "summary": "Upstream feature: Groq autolog now traces the async client.",
+      "description": "Found that calls made with the async Groq client produced no trace, filed the feature request (#28585), and added tracing for async chat, streaming, embeddings and audio calls, tested on groq 0.34.0 and 1.7.0 and shown with real Groq API traces. Fixed a cancellation edge case the reviewer found, with regression tests, the same day. Approved and merged (Dec 2026).",
+      "tags": [],
+      "categories": [
+        "Open Source"
+      ],
+      "color": "#0f62fe",
+      "status": "Merged",
+      "repo": "mlflow/mlflow",
+      "github": "https://github.com/mlflow/mlflow/pull/28607",
+      "githubLabel": "View PR",
+      "short": "MLflow: async Groq traces"
+    },
+    {
       "id": "bee-cli-python",
       "title": "bee-cli-python — Python client for the Bee wearable",
       "kicker": "woooj02/bee-cli-python · Author",

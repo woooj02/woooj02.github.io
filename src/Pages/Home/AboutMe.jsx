@@ -28,7 +28,7 @@ export default function AboutMe() {
             live on the web and on the iOS App Store. I'm also building Keeps Running, a
             multi-agent front-desk platform for small offices, as founder of Keeps
             Running LLC. Between October and November 2026 I shipped nine solo hackathon
-            builds, and I got a fix merged into MLflow.
+            builds, and four of my PRs have been merged into MLflow.
           </p>
           <p>
             At UC Denver I was a Teaching Assistant for Software Engineering — leading

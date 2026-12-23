@@ -6,6 +6,7 @@
         "Python",
         "TypeScript / JavaScript",
         "C++",
+        "Rust",
         "SQL",
         "Bash",
         "Swift (StoreKit)"
@@ -170,6 +171,31 @@
       "live": "https://keepsrunning.com",
       "liveLabel": "keepsrunning.com",
       "note": "Private repo: live test instance, walkthrough on request.",
+      "ratio": 0.625,
+      "featured": true
+    },
+    {
+      "id": "fund-lab",
+      "title": "Fund Lab — Stock-Picking Research Lab in Rust",
+      "kicker": "Live · Rust research system",
+      "summary": "Tests stock-picking ideas on 10 years of SEC data; the survivors race Berkshire and BlackRock live.",
+      "description": "A research lab I built from scratch in Rust that runs 24/7 on my own server. It reads every US company's SEC filings point-in-time (only what was public on each date), prices 6,000+ US stocks daily including ones that later delisted, and tests investing ideas across 2016–2024 in three separate eras after trading costs. 160 versions of 19 ideas tested: scores are luck-adjusted with a deflated Sharpe ratio, every idea is re-checked on 2013–2015 data it never saw, and 2025 stays sealed as a final exam. The best idea grew 21.0%/yr in the backtest vs 14.5% for the S&P 500 and 14.8% for Berkshire; the survivors are now tracked live with trial money on a public dashboard.",
+      "tags": [
+        "Rust",
+        "SQLite",
+        "SEC EDGAR",
+        "Backtesting",
+        "systemd",
+        "nginx",
+        "SVG charts"
+      ],
+      "categories": [
+        "Data & Quant"
+      ],
+      "image": "/img/projects/fund-lab.jpg",
+      "live": "https://stock-terminal.keepsrunning.com",
+      "liveLabel": "stock-terminal.keepsrunning.com",
+      "note": "Private repo: results and live picks are public, the strategy rules are not.",
       "ratio": 0.625,
       "featured": true
     },

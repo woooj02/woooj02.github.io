@@ -17,6 +17,7 @@ export default function BlogPost() {
         const entry = list.find((p) => p.slug === slug);
         if (!entry) throw new Error("not found");
         setMeta(entry);
+        document.title = `${entry.title} — Aryan Neopane`;
         return fetch(`${process.env.PUBLIC_URL}/posts/${entry.slug}.md`);
       })
       .then((res) => {

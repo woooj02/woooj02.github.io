@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <HeroSection />
       <LiveBoard />
-      <Gallery eyebrow="All work" heading="Everything I've built" sub="Shipped products, hackathon builds, open-source work and earlier projects. Open any one for the full write-up and links." />
+      <Gallery picks eyebrow="Selected work" heading="Six to look at first" sub="Open any one for the full write-up, code and links." />
     </>
   );
 }

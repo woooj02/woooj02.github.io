@@ -1,4 +1,4 @@
-// Public resume served at woooj02.github.io/resume.pdf, in the locked resume format
+// Public resume served at aryanneopane.com/resume.pdf, in the locked resume format
 // (Calibri, blue name + section rules only, single contact line, inline titles).
 // Phone number is left off on purpose: this copy is public.
 // Build: NODE_PATH=<dir with docx> node resume/build_resume.js
@@ -53,14 +53,14 @@ const children = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 20 },
     children: [new TextRun({ text: "ARYAN NEOPANE", bold: true, color: BLUE, size: NAME_SZ, font: FONT })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 80 }, children: [
-    tr("woooj02@gmail.com | Aurora, CO | "), link("Portfolio", "https://woooj02.github.io"), tr(" | "),
+    tr("woooj02@gmail.com | Aurora, CO | "), link("Portfolio", "https://aryanneopane.com"), tr(" | "),
     link("GitHub", "https://github.com/woooj02"), tr(" | "),
     link("LinkedIn", "https://www.linkedin.com/in/aryan-neopane-1b92b1258"),
   ] }),
   line([tr(
     "AI Engineer who builds AI agent systems and runs them in production on servers I administer. My content " +
-    "pipeline has published 265 videos across 4 channels since May 2026 with 97% of runs succeeding, unattended; " +
-    "Shayaak is live on the web and the iOS App Store; and I have two PRs merged into MLflow. Every build ships with " +
+    "pipeline has published 730+ videos across 4 channels since May 2026 with 97% of runs succeeding, unattended; " +
+    "Shayaak is live on the web and the iOS App Store; and I have four PRs merged into MLflow. Every build ships with " +
     "evaluation suites, code-enforced guardrails around the model, human approval for risky actions, and alerting " +
     "that reaches a person. B.S. Computer Science (GPA 3.59), University of Colorado Denver; U.S. citizen in Aurora, CO."
   )], 60),
@@ -68,6 +68,7 @@ const children = [
   sectionHeader("Education"),
   line([tr("B.S. Computer Science", { bold: true }), tr(" — University of Colorado Denver · December 2023 · GPA 3.59")], 20),
   line([tr("Cybersecurity and Secure Computing Certificate", { bold: true }), tr(" — University of Colorado Denver · May 2023")], 20),
+  line([tr("Certifications", { bold: true }), tr(" — Anthropic Academy: AI Fluency, Claude 101 · Zetaris x SpaceXSI: AI Data Harness Solution Developer · 11/2026")], 20),
 
   sectionHeader("Technical Skills"),
   skill("LLMs & Agentic Systems",
@@ -90,7 +91,7 @@ const children = [
     "SSN/card masking, verified webhook signatures, zero-data-retention model hosting"),
 
   sectionHeader("Projects"),
-  ...project("Keeps Running Admin Agent", "Production Multi-Agent Platform for Small Offices",
+  ...project("Keeps Running Admin Agent", "Multi-Agent Front-Desk Platform for Small Offices",
     "Python, FastAPI, Pydantic, Together AI, Anthropic Claude, RapidOCR, AWS SES/S3/SNS, pytest, Linux", [
     "Designed and built four agents (inquiry intake and booking, paperwork collection, document reading, client " +
     "updates) on one engine, where each office is a YAML file merged over a per-trade template, so a new office goes " +
@@ -104,9 +105,9 @@ const children = [
   ]),
   ...project("Autonomous Content Pipeline", "7-Stage Agent Pipeline, Live Since May 2026",
     "Python, Gemini, Tavily, Edge TTS, moviepy, ffmpeg, YouTube Data API, OAuth, SQLite, cron", [
-    "Operate a 7-stage pipeline unattended on my own Linux server across 4 YouTube channels: 265 videos published " +
-    "from 272 runs (97%) between May and November 2026, covering trend discovery, research, scriptwriting, neural " +
-    "TTS, video assembly and scheduled uploads.",
+    "Operate a 7-stage pipeline unattended on my own Linux server across 4 YouTube channels: 733 videos published " +
+    "from 752 runs (97%) between May and December 2026. Long-form videos ran from trend discovery and research " +
+    "to scripts, neural TTS and assembly; since mid-November it cuts and publishes Shorts.",
     "Architected a config-overlay channel system (one profile file per channel over shared defaults) with per-channel " +
     "failure isolation and alerts that fall back from Discord to Telegram to email.",
   ]),
@@ -142,7 +143,8 @@ const children = [
   ]),
   ...project("Open Source", "MLflow Tracing", "Python, MLflow autolog, Mistral SDK, Groq SDK, pytest", [
     "Diagnosed an MLflow bug where mistral.autolog() silently dropped tool definitions from traces and authored the " +
-    "fix with a regression test, merged into MLflow (PR #26959, Nov 2026); also merged PR #27287 adding Groq streaming traces.",
+    "fix with a regression test (PR #26959); then added tracing for Groq streaming (#27287), Mistral streaming (#28142) " +
+    "and async Groq calls (#28607). All four merged after maintainer review, Nov–Dec 2026.",
   ]),
 
   sectionHeader("Experience"),

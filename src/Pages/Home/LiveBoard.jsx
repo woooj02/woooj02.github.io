@@ -104,38 +104,18 @@ export default function LiveBoard() {
   const [hacks] = useState(() => data.projects.filter((p) => p.categories.includes("Hackathons")));
   const [withDemo] = useState(() => hacks.filter((p) => p.live));
   const up = useDemoChecks(withDemo);
-  const checked = Object.keys(up).length, upCount = Object.values(up).filter(Boolean).length;
+  const upCount = Object.values(up).filter(Boolean).length;
 
   return (
     <section id="live" className={`board--section ${run ? "board--in" : ""}`} ref={ref}>
       <div className="board--header">
         <p className="section--eyebrow"><span className="live-dot" aria-hidden="true" /> Running right now</p>
         <h2 className="section--heading">Not screenshots. Live systems.</h2>
-        <p className="section--sub">Every number on these tiles comes from the system itself and updates on its own.</p>
+        <p className="section--sub">The MLflow, video and Fund Lab numbers load straight from the source each time you open this page.</p>
       </div>
 
       <div className="board">
-        <a className="cell cell--fund" href={FUND_SITE} target="_blank" rel="noopener noreferrer" style={{ "--i": 0 }}>
-          <div className="cell--top">
-            <span className="cell--name">Fund Lab</span>
-            <span className="pill pill--live"><span className="live-dot" />{live ? `Live · ${nice(fund.through)} close` : "Live"}</span>
-          </div>
-          <p className="cell--eyebrow">A $100M trial account, picked by my Rust research lab since {nice(fund.start)}</p>
-          <div className="fund--big"><CountUp run={run} to={1e8 * (1 + me)} fmt={(x) => `$${Math.round(x).toLocaleString("en-US")}`} /></div>
-          <div className="fund--chips">
-            <span className={`chip ${me >= 0 ? "chip--good" : "chip--bad"}`}>{me >= 0 ? "▲" : "▼"} {pct(me, 2)}</span>
-            <span className="chip">S&amp;P 500 {pct(spy, 2)}</span>
-            <span className="chip">Berkshire {pct(fund.brk[n - 1] - 1, 2)}</span>
-          </div>
-          <Race fund={fund} run={run} />
-          <div className="legend"><i className="lg lg--me" />Fund Lab <i className="lg lg--spy" />S&amp;P 500 <i className="lg lg--brk" />Berkshire</div>
-          <div className="cell--foot">
-            <span><b>{pct(fund.cagr)}/yr</b> backtest 2016–24 vs S&amp;P {pct(fund.spyCagr)} · {fund.versions} strategies tested · {fund.stocks.toLocaleString("en-US")} stocks daily</span>
-            <span className="cell--go">Open dashboard ↗</span>
-          </div>
-        </a>
-
-        <Link className="cell cell--shayaak" to="/?p=shayaak" style={{ "--i": 1 }}>
+        <Link className="cell cell--shayaak" to="/?p=shayaak" style={{ "--i": 0 }}>
           <div className="shot"><img src={byId.shayaak?.image} alt="Shayaak app" loading="lazy" /></div>
           <div className="cell--body">
             <div className="cell--top">
@@ -147,12 +127,13 @@ export default function LiveBoard() {
           </div>
         </Link>
 
-        <a className="cell cell--mlflow" href={MLFLOW_PRS} target="_blank" rel="noopener noreferrer" style={{ "--i": 2 }}>
+        <a className="cell cell--mlflow" href={MLFLOW_PRS} target="_blank" rel="noopener noreferrer" style={{ "--i": 1 }}>
           <div className="cell--top">
             <span className="cell--name">MLflow</span>
             <span className="pill">Open source</span>
           </div>
           <div className="mlflow--big"><CountUp run={run} to={mlflow.count} /> <span>PRs merged</span></div>
+          <p className="cell--text cell--text-gap">MLflow is the open-source platform teams use to track and debug AI apps. I found each gap below, wrote the fix with tests, and took it through maintainer review.</p>
           <ul className="prs">
             {mlflow.prs.slice(0, 4).map((p) => (
               <li key={p.n}><span className="check">✓</span><span className="pr--n">#{p.n}</span><span className="pr--t">{p.title}</span></li>
@@ -160,12 +141,12 @@ export default function LiveBoard() {
           </ul>
         </a>
 
-        <Link className="cell cell--kr" to="/?p=keepsrunning" style={{ "--i": 3 }}>
+        <Link className="cell cell--kr" to="/?p=keepsrunning" style={{ "--i": 2 }}>
           <div className="cell--top">
             <span className="cell--name">Keeps Running</span>
             <span className="pill">Founder</span>
           </div>
-          <p className="cell--text">Four AI agents run a small office's front desk. The model decides; code gates every action, and every outbound message waits for the owner's approval.</p>
+          <p className="cell--text">Four AI agents built to run a small office's front desk. The model decides; code gates every action, and every outbound message waits for the owner's approval.</p>
           <div className="agents">
             {["Answer + book", "Chase paperwork", "Read documents", "Update clients"].map((a, i) => (
               <span key={a} style={{ "--k": i }}><i />{a}</span>
@@ -173,7 +154,7 @@ export default function LiveBoard() {
           </div>
         </Link>
 
-        <Link className="cell cell--yt" to="/?p=youtube-agent" style={{ "--i": 4 }}>
+        <Link className="cell cell--yt" to="/?p=youtube-agent" style={{ "--i": 3 }}>
           <div className="cell--top">
             <span className="cell--name">Video pipeline</span>
             <span className="pill pill--live"><span className="live-dot" />Publishing</span>
@@ -184,12 +165,31 @@ export default function LiveBoard() {
           <div className="runs--legend"><span><i className="r--done" />published</span><span><i className="r--failed" />failed</span><span>one square per run</span></div>
         </Link>
 
+        <a className="cell cell--fund" href={FUND_SITE} target="_blank" rel="noopener noreferrer" style={{ "--i": 4 }}>
+          <div className="cell--top">
+            <span className="cell--name">Fund Lab</span>
+            <span className={`pill ${live ? "pill--live" : ""}`}>{live && <span className="live-dot" />}{live ? `Live · ${nice(fund.through)} close` : `As of ${nice(fund.through)}`}</span>
+          </div>
+          <p className="cell--eyebrow">Simulated $100M account, no real money. Picks made by my Rust research lab since {nice(fund.start)}.</p>
+          <div className="fund--big"><CountUp run={run} to={me} fmt={(x) => pct(x)} /> <span>since {nice(fund.start)}</span></div>
+          <div className="fund--chips">
+            <span className="chip">S&amp;P 500 {pct(spy, 2)}</span>
+            <span className="chip">Berkshire {pct(fund.brk[n - 1] - 1, 2)}</span>
+          </div>
+          <Race fund={fund} run={run} />
+          <div className="legend"><i className="lg lg--me" />Fund Lab <i className="lg lg--spy" />S&amp;P 500 <i className="lg lg--brk" />Berkshire</div>
+          <div className="cell--foot">
+            <span><b>{pct(fund.cagr)}/yr</b> backtest 2016–24 vs S&amp;P {pct(fund.spyCagr)} · {fund.versions} strategies tested · {fund.stocks.toLocaleString("en-US")} stocks daily</span>
+            <span className="cell--go">Open dashboard ↗</span>
+          </div>
+        </a>
+
         <div className="cell cell--hack" style={{ "--i": 5 }}>
           <div className="cell--top">
-            <span className="cell--name">Competition builds, still running</span>
-            <span className="pill pill--live"><span className="live-dot" />{checked < withDemo.length ? "Checking demos…" : `${upCount} demos answering right now`}</span>
+            <span className="cell--name">Competition builds</span>
+            {upCount > 0 && <span className="pill pill--live"><span className="live-dot" />{upCount} {upCount === 1 ? "demo" : "demos"} answering right now</span>}
           </div>
-          <p className="cell--eyebrow">{hacks.length} competition builds for hackathons hosted by PayPal, NVIDIA, Amazon, OpenCV and others. Your browser just pinged each live demo; a green dot means it answered.</p>
+          <p className="cell--eyebrow">{hacks.length} competition builds for hackathons hosted by PayPal, NVIDIA, Amazon, OpenCV and others.{upCount > 0 && " Your browser just pinged each live demo; a green dot means it answered."}</p>
           <div className="demos">
             {hacks.map((h, i) => (
               <Link key={h.id} to={`/?p=${h.id}`} className="demo" style={{ "--k": i }}>

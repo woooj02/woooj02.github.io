@@ -1,6 +1,12 @@
 import data from "../../data/index.json";
 import Highlights from "./Highlights";
 
+const experience = [
+  { date: "Sep 2026 – Present", role: "Founder & Engineer, Keeps Running LLC", text: "Design, build and operate a multi-agent front-desk platform for small offices, with 45 scored LLM eval cases and 149 offline tests." },
+  { date: "Sep 2023 – Dec 2023", role: "Teaching Assistant, Software Engineering, University of Colorado Denver", text: "Ran weekly office hours and code reviews in Python, C++, OOP and debugging." },
+  { date: "Dec 2023", role: "B.S. Computer Science, University of Colorado Denver", text: "GPA 3.59, plus the Cybersecurity and Secure Computing Certificate (May 2023)." },
+];
+
 export default function AboutMe() {
   return (
     <section id="about" className="about--section">
@@ -27,7 +33,7 @@ export default function AboutMe() {
             videos unattended across four YouTube channels since May 2026 (910K+ views), and a wellness app I built is
             live on the web and on the iOS App Store. I'm also building Keeps Running, a
             multi-agent front-desk platform for small offices, as founder of Keeps
-            Running LLC. Between October and November 2026 I shipped nine solo hackathon
+            Running LLC. Between October and December 2026 I shipped ten solo hackathon
             builds, and four of my PRs have been merged into MLflow.
           </p>
           <p>
@@ -37,6 +43,10 @@ export default function AboutMe() {
             comprehension scores by 20%. I also led the CS team on our University Rover
             Challenge entry, taking embedded C++ sensor subsystems from requirements
             through hardware integration and test.
+          </p>
+          <p>
+            I'm a U.S. citizen, open to full-time software and AI roles in Denver or
+            remote, and I also take freelance automation work.
           </p>
         </div>
 
@@ -52,6 +62,19 @@ export default function AboutMe() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="exp">
+        <h3 className="exp--title">Experience and education</h3>
+        {experience.map((e) => (
+          <div className="exp--row" key={e.role}>
+            <span className="exp--date">{e.date}</span>
+            <div>
+              <p className="exp--role">{e.role}</p>
+              <p className="exp--text">{e.text}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

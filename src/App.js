@@ -1,6 +1,7 @@
 import "./App.css";
 import React, { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import TITLES from "./titles.json";
 import Navbar from "./Pages/Home/Navbar";
 import Home from "./Pages/Home/Homescreen";
 import Gallery from "./Pages/Home/Gallery";
@@ -15,6 +16,8 @@ function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    const title = TITLES[pathname.replace(/(.)\/+$/, "$1")];
+    if (title) document.title = title; // blog posts set their own
   }, [pathname]);
   return null;
 }

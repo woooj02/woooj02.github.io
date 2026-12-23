@@ -152,7 +152,7 @@
       "id": "keepsrunning",
       "title": "Keeps Running — Multi-Agent Front Desk for Small Offices",
       "kicker": "Founder · Keeps Running LLC",
-      "summary": "Four AI agents run a small office's front desk; code gates every action.",
+      "summary": "Four AI agents built to run a small office's front desk; code gates every action.",
       "description": "One engine running four AI agents for a small office: answer and book new inquiries, chase paperwork, read documents, keep clients updated. The model decides and code gates every action: every outbound message is held for the owner's approval, with SSN/card masking and per-person send caps. Hybrid document pipeline (on-server RapidOCR first, vision LLM only for low-confidence pages), AWS SES/S3/SNS inbound mail with verified signatures, Stripe billing, a 45-case LLM eval suite and 149 offline tests.",
       "tags": [
         "Python",
@@ -179,7 +179,7 @@
       "title": "Fund Lab — Stock-Picking Research Lab in Rust",
       "kicker": "Live · Rust research system",
       "summary": "Tests stock-picking ideas on 10 years of SEC data; the survivors race Berkshire and BlackRock live.",
-      "description": "A research lab I built from scratch in Rust that runs 24/7 on my own server. It reads every US company's SEC filings point-in-time (only what was public on each date), prices 6,000+ US stocks daily including ones that later delisted, and tests investing ideas across 2016–2024 in three separate eras after trading costs. 160 versions of 19 ideas tested: scores are luck-adjusted with a deflated Sharpe ratio, every idea is re-checked on 2013–2015 data it never saw, and 2025 stays sealed as a final exam. The best idea grew 21.0%/yr in the backtest vs 14.5% for the S&P 500 and 14.8% for Berkshire; the survivors are now tracked live with trial money on a public dashboard.",
+      "description": "A research lab I built from scratch in Rust that runs 24/7 on my own server. It reads every US company's SEC filings point-in-time (only what was public on each date), prices 6,000+ US stocks daily including ones that later delisted, and tests investing ideas across 2016–2024 in three separate eras after trading costs. 160 versions of 19 ideas tested: scores are luck-adjusted with a deflated Sharpe ratio, every idea is re-checked on 2013–2015 data it never saw, and 2025 stays sealed as a final exam. The best idea grew 21.0%/yr in the backtest vs 14.5% for the S&P 500 and 14.8% for Berkshire; the survivors are now tracked live with simulated money on a public dashboard.",
       "tags": [
         "Rust",
         "SQLite",
@@ -276,7 +276,7 @@
       "title": "Multi-Channel YouTube Content Agent",
       "kicker": "Private repo · demo on request",
       "summary": "730+ videos published unattended on 4 channels since May 2026, 910K+ views, 97% of runs succeeding.",
-      "description": "A 7-stage pipeline running on my own Linux server since May 2026 across 4 channels: trend discovery, research, scriptwriting, neural TTS, video assembly and scheduled uploads. Since mid-November it publishes Shorts cut from long streams instead of long-form videos. As of Dec 21, 2026 it has published 733 videos from 752 runs (97.7%) with 910K+ views, with per-channel failure isolation and alerts that fall back from Discord to Telegram to email. Private repo.",
+      "description": "A 7-stage pipeline running on my own Linux server since May 2026 across 4 channels: trend discovery, research, scriptwriting, neural TTS, video assembly and scheduled uploads. Since mid-November it publishes Shorts cut from long streams instead of long-form videos. As of Dec 21, 2026 it has published 733 videos from 752 runs (97%) with 910K+ views, with per-channel failure isolation and alerts that fall back from Discord to Telegram to email. Private repo.",
       "tags": [
         "Python",
         "Gemini",
@@ -623,7 +623,7 @@
     {
       "id": "supply-chain",
       "title": "Supply Chain Analytics Platform",
-      "kicker": "Earlier work",
+      "kicker": "ETL, anomaly detection and forecasting",
       "summary": "Real-time ETL and ensemble anomaly detection over 5,000+ transactions.",
       "description": "Real-time ETL processing 5,000+ transactions with Pydantic validation and retry logic. Ensemble anomaly detection (Z-score, IQR, Isolation Forest, Elliptic Envelope) with severity-routed Slack/Email alerting, Holt-Winters/ARIMA forecasting validated against holdouts, and a 6-page Plotly Dash dashboard.",
       "tags": [
@@ -639,7 +639,7 @@
       "color": "#d6e4ff",
       "github": "https://github.com/woooj02/supply-chain-analytics",
       "short": "Supply Chain Analytics",
-      "earlier": true
+      "featured": true
     },
     {
       "id": "taskforge",
@@ -762,7 +762,7 @@
     "short": "Earlier work",
     "kicker": "University and early projects",
     "color": "#e9e6dc",
-    "summary": "Seven more projects: data analytics, microservices, embedded C++, a Mars rover and more.",
+    "summary": "Six more projects: microservices, embedded C++, a Mars rover and more.",
     "description": "Earlier and university projects. Each one links to its code where the code is public.",
     "tags": [],
     "categories": []

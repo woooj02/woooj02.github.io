@@ -4,7 +4,7 @@ const highlights = [
   { value: "730+ videos, unattended", detail: "910K+ views on 4 channels since May 2026, 97% of runs succeed", to: "/projects?p=youtube-agent" },
   { value: "Live on the App Store", detail: "Shayaak, built and operated solo", href: "https://apps.apple.com/us/app/shayaak/id6790666246" },
   { value: "4 PRs merged into MLflow", detail: "Upstream tracing fixes and features", href: "https://github.com/mlflow/mlflow/pulls?q=is%3Apr+author%3Awoooj02+is%3Amerged" },
-  { value: "9 hackathon builds", detail: "Oct–Nov 2026, all with public code", to: "/projects?c=Hackathons" },
+  { value: "10 hackathon builds", detail: "Oct–Dec 2026, for PayPal, NVIDIA, OpenCV and QNX events", to: "/projects?c=Hackathons" },
 ];
 
 export default function Highlights() {

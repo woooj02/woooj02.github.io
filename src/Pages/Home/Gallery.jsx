@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import data from "../../data/index.json";
 import ProjectModal from "./ProjectModal";
 
@@ -71,14 +71,18 @@ function Tile({ item, typeHeight, onOpen }) {
   );
 }
 
-export default function Gallery({ heading, eyebrow, sub }) {
+// The six projects shown on the home page; /projects has all of them.
+const HOME_PICKS = ["shayaak", "woundtrace", "sandbox-city", "interleave", "waive", "keepsrunning"];
+
+export default function Gallery({ heading, eyebrow, sub, picks = false }) {
   const [params, setParams] = useSearchParams();
   const active = params.get("c") || "All";
   const openId = params.get("p");
   const projects = data.projects.filter((p) => !p.earlier);
   const earlier = { ...data.earlierWork, items: data.projects.filter((p) => p.earlier) };
-  const shown =
-    active === "All"
+  const shown = picks
+    ? HOME_PICKS.map((id) => projects.find((p) => p.id === id)).filter(Boolean)
+    : active === "All"
       ? [...projects.filter((p) => p.featured), earlier]
       : projects.filter((p) => p.categories.includes(active));
   const open = openId === earlier.id ? earlier : projects.find((p) => p.id === openId);
@@ -111,7 +115,7 @@ export default function Gallery({ heading, eyebrow, sub }) {
         </div>
       )}
 
-      <div className="filters" role="tablist" aria-label="Project categories">
+      {!picks && <div className="filters" role="tablist" aria-label="Project categories">
         {["All", ...data.categories].map((c) => (
           <button
             key={c}
@@ -125,7 +129,7 @@ export default function Gallery({ heading, eyebrow, sub }) {
             <span className="filter--count">{count(c)}</span>
           </button>
         ))}
-      </div>
+      </div>}
 
       <div className="masonry" key={active}>
         {columns.map((col, i) => (
@@ -136,6 +140,12 @@ export default function Gallery({ heading, eyebrow, sub }) {
           </div>
         ))}
       </div>
+
+      {picks && (
+        <p className="gallery--more">
+          <Link to="/projects" className="btn btn-ghost">See all {data.projects.length} projects</Link>
+        </p>
+      )}
 
       {open && <ProjectModal item={open} onClose={() => update("p", null)} />}
     </section>

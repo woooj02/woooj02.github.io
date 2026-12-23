@@ -275,8 +275,8 @@
       "id": "youtube-agent",
       "title": "Multi-Channel YouTube Content Agent",
       "kicker": "Private repo · demo on request",
-      "summary": "265 videos published unattended on 4 channels since May 2026, 97% of runs succeeding.",
-      "description": "A 7-stage pipeline running on my own Linux server since May 2026 across 4 channels: trend discovery, research, scriptwriting, neural TTS, video assembly and scheduled uploads. As of Nov 16, 2026 it has published 265 videos from 272 runs (97%), with per-channel failure isolation and alerts that fall back from Discord to Telegram to email. Private repo.",
+      "summary": "730+ videos published unattended on 4 channels since May 2026, 910K+ views, 97% of runs succeeding.",
+      "description": "A 7-stage pipeline running on my own Linux server since May 2026 across 4 channels: trend discovery, research, scriptwriting, neural TTS, video assembly and scheduled uploads. Since mid-November it publishes Shorts cut from long streams instead of long-form videos. As of Dec 21, 2026 it has published 733 videos from 752 runs (97.7%) with 910K+ views, with per-channel failure isolation and alerts that fall back from Discord to Telegram to email. Private repo.",
       "tags": [
         "Python",
         "Gemini",

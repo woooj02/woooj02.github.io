@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import data from "../../data/index.json";
-import { useLive, pct, nice, FUND_SITE, MLFLOW_PRS } from "./live";
+import { useLive, pct, nice, compact, FUND_SITE, MLFLOW_PRS } from "./live";
 
 const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -65,28 +65,46 @@ function Race({ fund, run }) {
   );
 }
 
-function Uptime({ days, run }) {
-  const cells = Array.from({ length: Math.min(days, 371) });
+// one square per pipeline run, oldest first: green published, red failed, amber still running
+function Runs({ statuses, run }) {
+  const list = statuses.length ? statuses : [];
   return (
-    <div className={`uptime ${run ? "uptime--run" : ""}`} aria-hidden="true">
-      {cells.map((_, i) => <i key={i} style={{ "--d": `${(i % 53) * 9}ms` }} />)}
+    <div className={`runs ${run ? "runs--run" : ""}`} aria-hidden="true">
+      {list.map((st, i) => <i key={i} className={`r--${st}`} style={{ "--d": `${Math.min(i, 760) * 1.4}ms` }} />)}
     </div>
   );
 }
 
-const HACK_MONTHS = ["Oct", "Nov", "Dec"];
+// checks each demo from the visitor's own browser when the page opens; a dot only appears if it answered
+function useDemoChecks(items) {
+  const [up, setUp] = useState({});
+  useEffect(() => {
+    let alive = true;
+    items.forEach((p) => {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 8000);
+      fetch(p.live, { mode: "no-cors", cache: "no-store", signal: ctl.signal })
+        .then(() => alive && setUp((u) => ({ ...u, [p.id]: true })))
+        .catch(() => alive && setUp((u) => ({ ...u, [p.id]: false })))
+        .finally(() => clearTimeout(timer));
+    });
+    return () => { alive = false; };
+  }, [items]);
+  return up;
+}
+
+
 
 export default function LiveBoard() {
-  const { fund, mlflow, live } = useLive();
+  const { fund, mlflow, yt, live } = useLive();
   const [ref, run] = useInView();
   const n = fund.me.length;
   const me = fund.me[n - 1] - 1, spy = fund.spy[n - 1] - 1;
   const byId = Object.fromEntries(data.projects.map((p) => [p.id, p]));
-  const hacks = data.projects
-    .filter((p) => p.categories.includes("Hackathons"))
-    .map((p) => ({ ...p, month: (p.kicker.match(/(Oct|Nov|Dec|Jan|Feb) 20\d\d$/) || [])[1] }))
-    .filter((p) => p.month);
-  const demos = hacks.filter((p) => p.live).length;
+  const [hacks] = useState(() => data.projects.filter((p) => p.categories.includes("Hackathons")));
+  const [withDemo] = useState(() => hacks.filter((p) => p.live));
+  const up = useDemoChecks(withDemo);
+  const checked = Object.keys(up).length, upCount = Object.values(up).filter(Boolean).length;
 
   return (
     <section id="live" className={`board--section ${run ? "board--in" : ""}`} ref={ref}>
@@ -155,34 +173,30 @@ export default function LiveBoard() {
           </div>
         </Link>
 
-        <div className="cell cell--server" style={{ "--i": 4 }}>
+        <Link className="cell cell--yt" to="/?p=youtube-agent" style={{ "--i": 4 }}>
           <div className="cell--top">
-            <span className="cell--name">My server</span>
-            <span className="pill pill--live"><span className="live-dot" />Up</span>
+            <span className="cell--name">Video pipeline</span>
+            <span className="pill pill--live"><span className="live-dot" />Publishing</span>
           </div>
-          <div className="server--big"><CountUp run={run} to={fund.up} /> <span>days without a restart</span></div>
-          <Uptime days={fund.up} run={run} />
-          <p className="cell--text small">One Linux box hosts the live apps, demos and the Fund Lab, with research held to idle priority so the sites never slow down.</p>
-        </div>
+          <div className="yt--big"><CountUp run={run} to={yt.views} fmt={(x) => compact(x)} /> <span>views on {yt.channels} YouTube channels</span></div>
+          <p className="cell--eyebrow">{yt.published.toLocaleString("en-US")} videos published unattended since {yt.since} · {yt.success}% of runs succeed</p>
+          <Runs statuses={yt.statuses} run={run} />
+          <div className="runs--legend"><span><i className="r--done" />published</span><span><i className="r--failed" />failed</span><span>one square per run</span></div>
+        </Link>
 
         <div className="cell cell--hack" style={{ "--i": 5 }}>
           <div className="cell--top">
-            <span className="cell--name">Hackathon season</span>
-            <span className="pill">{hacks.length} builds · {demos} live demos</span>
+            <span className="cell--name">Competition builds, still running</span>
+            <span className="pill pill--live"><span className="live-dot" />{checked < withDemo.length ? "Checking demos…" : `${upCount} demos answering right now`}</span>
           </div>
-          <div className="season">
-            {HACK_MONTHS.map((m) => (
-              <div className="season--col" key={m}>
-                <span className="season--m">{m} 2026</span>
-                <div className="season--items">
-                  {hacks.filter((h) => h.month === m).map((h, i) => (
-                    <Link key={h.id} to={`/?p=${h.id}`} className="season--chip" style={{ "--k": i }}>
-                      {h.live && <span className="live-dot" />}
-                      {h.title.split(" — ")[0]}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+          <p className="cell--eyebrow">{hacks.length} competition builds for hackathons hosted by PayPal, NVIDIA, Amazon, OpenCV and others. Your browser just pinged each live demo; a green dot means it answered.</p>
+          <div className="demos">
+            {hacks.map((h, i) => (
+              <Link key={h.id} to={`/?p=${h.id}`} className="demo" style={{ "--k": i }}>
+                <span className={`demo--dot ${up[h.id] ? "is-up" : h.live && !(h.id in up) ? "is-wait" : ""}`} />
+                <span className="demo--name">{h.title.split(" — ")[0]}</span>
+                <span className="demo--by">{h.kicker.replace(/ · (Oct|Nov|Dec|Jan|Feb) 20\d\d$/, "").replace(/^Built for the /, "")}</span>
+              </Link>
             ))}
           </div>
         </div>

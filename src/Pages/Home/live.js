@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 const FUND_URL = "https://stock-terminal.keepsrunning.com/dash.json";
+const YT_URL = "https://keepsrunning.com/stats.json";
 const MLFLOW_URL = "https://api.github.com/search/issues?q=repo:mlflow/mlflow+is:pr+is:merged+author:woooj02&sort=created&order=desc";
 export const FUND_SITE = "https://stock-terminal.keepsrunning.com";
 export const MLFLOW_PRS = "https://github.com/mlflow/mlflow/pulls?q=is%3Apr+author%3Awoooj02+is%3Amerged";
@@ -32,6 +33,7 @@ const FALLBACK = {
       { n: 26959, at: "2026-11-16", title: "Record tool definitions passed as Mistral SDK models in mlflow.mistral traces" },
     ],
   },
+  yt: { since: "13 May 2026", published: 733, runs: 752, views: 910890, channels: 4, success: 97.7, statuses: [] },
   live: false,
 };
 
@@ -41,10 +43,15 @@ const listeners = new Set();
 
 async function load() {
   const out = { ...FALLBACK, fund: { ...FALLBACK.fund }, mlflow: { ...FALLBACK.mlflow } };
-  const [f, m] = await Promise.allSettled([
+  const [f, m, y] = await Promise.allSettled([
     fetch(FUND_URL, { cache: "no-store" }).then((r) => r.json()),
     fetch(MLFLOW_URL).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
+    fetch(YT_URL, { cache: "no-store" }).then((r) => r.json()),
   ]);
+  if (y.status === "fulfilled" && y.value?.published) {
+    const v = y.value;
+    out.yt = { since: v.since, published: v.published, runs: v.runs, views: v.views, channels: v.channels, success: v.success, statuses: v.statuses || [] };
+  }
   if (f.status === "fulfilled" && f.value?.tracks?.length) {
     const d = f.value, t = d.tracks[0], spyP = d.pros.find((p) => p.sym === "SPY");
     out.fund = {
@@ -87,5 +94,6 @@ export function useLive() {
   return v;
 }
 
+export const compact = (x) => (x >= 1e6 ? `${(x / 1e6).toFixed(1)}M` : x >= 1e3 ? `${Math.round(x / 1e3)}K` : String(x));
 export const pct = (x, d = 1) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(d)}%`;
 export const nice = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });

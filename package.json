@@ -5,7 +5,7 @@
   "engines": {
     "node": ">=12.x"
   },
-  "homepage": "https://woooj02.github.io",
+  "homepage": "https://aryanneopane.com",
   "dependencies": {
     "marked": "^18.0.6",
     "react": "^18.2.0",

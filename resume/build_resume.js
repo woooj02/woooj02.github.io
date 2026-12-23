@@ -58,7 +58,7 @@ const children = [
     link("LinkedIn", "https://www.linkedin.com/in/aryan-neopane-1b92b1258"),
   ] }),
   line([tr(
-    "AI Engineer who builds AI agent systems and runs them in production on servers I administer. My content " +
+    "Software Engineer who builds web and mobile apps, data pipelines and AI agents, and runs them on servers I administer. My content " +
     "pipeline has published 730+ videos across 4 channels since May 2026 with 97% of runs succeeding, unattended; " +
     "Shayaak is live on the web and the iOS App Store; and I have four PRs merged into MLflow. Every build ships with " +
     "evaluation suites, code-enforced guardrails around the model, human approval for risky actions, and alerting " +

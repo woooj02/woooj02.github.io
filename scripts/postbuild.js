@@ -12,10 +12,10 @@ const TITLES = require("../src/titles.json");
 
 const pages = [
   { route: "/projects", description: "Shipped products, hackathon builds and open-source work by Aryan Neopane, with code and live demos." },
-  { route: "/about", description: "Aryan Neopane: B.S. Computer Science, MLflow contributor, founder of Keeps Running. Open to software and AI roles in Denver or remote." },
+  { route: "/about", description: "Aryan Neopane: B.S. Computer Science, MLflow contributor, founder of Keeps Running. Open to software, data and AI roles in Denver or remote." },
   { route: "/blog", description: "Notes from building and running my own systems." },
   { route: "/hire", description: "Freelance automation work through Keeps Running LLC, Aurora, CO." },
-  { route: "/contact", description: "Email, GitHub and LinkedIn for Aryan Neopane, software and AI engineer in Denver, CO." },
+  { route: "/contact", description: "Email, GitHub and LinkedIn for Aryan Neopane, software engineer in Denver, CO." },
 ].map((p) => ({ ...p, title: TITLES[p.route] }));
 posts.forEach((p) => pages.push({ route: `/blog/${p.slug}`, title: `${p.title} — Aryan Neopane`, description: p.summary }));
 

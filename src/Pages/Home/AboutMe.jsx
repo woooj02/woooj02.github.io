@@ -45,7 +45,7 @@ export default function AboutMe() {
             through hardware integration and test.
           </p>
           <p>
-            I'm a U.S. citizen, open to full-time software and AI roles in Denver or
+            I'm a U.S. citizen, open to full-time software, data and AI roles in Denver or
             remote, and I also take freelance automation work.
           </p>
         </div>

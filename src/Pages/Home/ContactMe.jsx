@@ -6,7 +6,7 @@ export default function ContactMe() {
         <h2 className="section--heading">Get in touch</h2>
         <p className="section--sub">
           The fastest way to reach me is email. I'm a U.S. citizen in the Denver metro area, open to full-time
-          software and AI roles (Denver or remote) and to freelance work.
+          software, data and AI roles (Denver or remote) and to freelance work.
         </p>
       </div>
 

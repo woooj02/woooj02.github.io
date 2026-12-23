@@ -111,7 +111,7 @@ export default function LiveBoard() {
       <div className="board--header">
         <p className="section--eyebrow"><span className="live-dot" aria-hidden="true" /> Running right now</p>
         <h2 className="section--heading">Not screenshots. Live systems.</h2>
-        <p className="section--sub">The MLflow, video and Fund Lab numbers load straight from the source each time you open this page.</p>
+        <p className="section--sub">The Fund Lab, video and MLflow numbers load straight from the source each time you open this page.</p>
       </div>
 
       <div className="board">
@@ -127,18 +127,23 @@ export default function LiveBoard() {
           </div>
         </Link>
 
-        <a className="cell cell--mlflow" href={MLFLOW_PRS} target="_blank" rel="noopener noreferrer" style={{ "--i": 1 }}>
+        <a className="cell cell--fund" href={FUND_SITE} target="_blank" rel="noopener noreferrer" style={{ "--i": 1 }}>
           <div className="cell--top">
-            <span className="cell--name">MLflow</span>
-            <span className="pill">Open source</span>
+            <span className="cell--name">Fund Lab</span>
+            <span className={`pill ${live ? "pill--live" : ""}`}>{live && <span className="live-dot" />}{live ? `Live · ${nice(fund.through)} close` : `As of ${nice(fund.through)}`}</span>
           </div>
-          <div className="mlflow--big"><CountUp run={run} to={mlflow.count} /> <span>PRs merged</span></div>
-          <p className="cell--text cell--text-gap">MLflow is the open-source platform teams use to track and debug AI apps. I found each gap below, wrote the fix with tests, and took it through maintainer review.</p>
-          <ul className="prs">
-            {mlflow.prs.slice(0, 4).map((p) => (
-              <li key={p.n}><span className="check">✓</span><span className="pr--n">#{p.n}</span><span className="pr--t">{p.title}</span></li>
-            ))}
-          </ul>
+          <p className="cell--eyebrow">Simulated $100M account, no real money. Picks made by my Rust research lab since {nice(fund.start)}.</p>
+          <div className="fund--big"><CountUp run={run} to={me} fmt={(x) => pct(x)} /> <span>since {nice(fund.start)}</span></div>
+          <div className="fund--chips">
+            <span className="chip">S&amp;P 500 {pct(spy, 2)}</span>
+            <span className="chip">Berkshire {pct(fund.brk[n - 1] - 1, 2)}</span>
+          </div>
+          <Race fund={fund} run={run} />
+          <div className="legend"><i className="lg lg--me" />Fund Lab <i className="lg lg--spy" />S&amp;P 500 <i className="lg lg--brk" />Berkshire</div>
+          <div className="cell--foot">
+            <span><b>{pct(fund.cagr)}/yr</b> backtest 2016–24 vs S&amp;P {pct(fund.spyCagr)} · {fund.versions} strategies tested · {fund.stocks.toLocaleString("en-US")} stocks daily</span>
+            <span className="cell--go">Open dashboard ↗</span>
+          </div>
         </a>
 
         <Link className="cell cell--kr" to="/?p=keepsrunning" style={{ "--i": 2 }}>
@@ -165,23 +170,17 @@ export default function LiveBoard() {
           <div className="runs--legend"><span><i className="r--done" />published</span><span><i className="r--failed" />failed</span><span>one square per run</span></div>
         </Link>
 
-        <a className="cell cell--fund" href={FUND_SITE} target="_blank" rel="noopener noreferrer" style={{ "--i": 4 }}>
+        <a className="cell cell--mlflow" href={MLFLOW_PRS} target="_blank" rel="noopener noreferrer" style={{ "--i": 4 }}>
           <div className="cell--top">
-            <span className="cell--name">Fund Lab</span>
-            <span className={`pill ${live ? "pill--live" : ""}`}>{live && <span className="live-dot" />}{live ? `Live · ${nice(fund.through)} close` : `As of ${nice(fund.through)}`}</span>
+            <span className="cell--name">MLflow</span>
+            <span className="pill">Open source</span>
           </div>
-          <p className="cell--eyebrow">Simulated $100M account, no real money. Picks made by my Rust research lab since {nice(fund.start)}.</p>
-          <div className="fund--big"><CountUp run={run} to={me} fmt={(x) => pct(x)} /> <span>since {nice(fund.start)}</span></div>
-          <div className="fund--chips">
-            <span className="chip">S&amp;P 500 {pct(spy, 2)}</span>
-            <span className="chip">Berkshire {pct(fund.brk[n - 1] - 1, 2)}</span>
-          </div>
-          <Race fund={fund} run={run} />
-          <div className="legend"><i className="lg lg--me" />Fund Lab <i className="lg lg--spy" />S&amp;P 500 <i className="lg lg--brk" />Berkshire</div>
-          <div className="cell--foot">
-            <span><b>{pct(fund.cagr)}/yr</b> backtest 2016–24 vs S&amp;P {pct(fund.spyCagr)} · {fund.versions} strategies tested · {fund.stocks.toLocaleString("en-US")} stocks daily</span>
-            <span className="cell--go">Open dashboard ↗</span>
-          </div>
+          <div className="mlflow--big"><CountUp run={run} to={mlflow.count} /> <span>PRs merged</span></div>
+          <ul className="prs">
+            {mlflow.prs.slice(0, 4).map((p) => (
+              <li key={p.n}><span className="check">✓</span><span className="pr--n">#{p.n}</span><span className="pr--t">{p.title}</span></li>
+            ))}
+          </ul>
         </a>
 
         <div className="cell cell--hack" style={{ "--i": 5 }}>

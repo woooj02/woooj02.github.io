@@ -153,7 +153,7 @@
       "title": "Keeps Running — Multi-Agent Front Desk for Small Offices",
       "kicker": "Founder · Keeps Running LLC",
       "summary": "Four AI agents built to run a small office's front desk; code gates every action.",
-      "description": "One engine running four AI agents for a small office: answer and book new inquiries, chase paperwork, read documents, keep clients updated. The model decides and code gates every action: every outbound message is held for the owner's approval, with SSN/card masking and per-person send caps. Hybrid document pipeline (on-server RapidOCR first, vision LLM only for low-confidence pages), AWS SES/S3/SNS inbound mail with verified signatures, Stripe billing, a 45-case LLM eval suite and 149 offline tests.",
+      "description": "One engine with four AI agents built to run a small office's front desk: answer and book new inquiries, chase paperwork, read documents, keep clients updated. The model decides and code gates every action: every outbound message is held for the owner's approval, with SSN/card masking and per-person send caps. Hybrid document pipeline (on-server RapidOCR first, vision LLM only for low-confidence pages), AWS SES/S3/SNS inbound mail with verified signatures, Stripe billing, a 45-case LLM eval suite and 149 offline tests.",
       "tags": [
         "Python",
         "FastAPI",

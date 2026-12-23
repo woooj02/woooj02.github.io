@@ -23,5 +23,5 @@ Only you can publish, because publishing = pushing to this repo.
 
 4. Publish: commit + push, then `npm run deploy`
 
-The post appears at `https://woooj02.github.io/blog/my-post-slug`.
+The post appears at `https://aryanneopane.com/blog/my-post-slug`.
 This file (HOW_TO_POST.md) is not listed in index.json, so it never shows on the site.

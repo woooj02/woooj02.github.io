@@ -95,9 +95,9 @@ export default function Gallery({ heading, eyebrow, sub, picks = false, ids = nu
     : picks
       ? HOME_PICKS.map((id) => projects.find((p) => p.id === id)).filter(Boolean)
       : active === "All"
-        ? [...projects.filter((p) => p.featured), earlier]
+        ? [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured), ...earlier.items]
         : projects.filter((p) => p.categories.includes(active));
-  const open = openId === earlier.id ? earlier : ids ? findAny(openId) : projects.find((p) => p.id === openId);
+  const open = openId === earlier.id ? earlier : ids ? findAny(openId) : data.projects.find((p) => p.id === openId);
   const columns = layout(shown, Math.min(useColumnCount(), maxColumns), Boolean(ids));
 
   const update = (key, value) => {

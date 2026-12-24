@@ -176,15 +176,20 @@
     },
     {
       "id": "fund-lab",
-      "title": "Fund Lab — Stock-Picking Research Lab in Rust",
-      "kicker": "Live · Rust research system",
-      "summary": "Tests stock-picking ideas on 10 years of SEC data; the survivors race Berkshire and BlackRock live.",
-      "description": "A research lab I built from scratch in Rust that runs 24/7 on my own server. It reads every US company's SEC filings point-in-time (only what was public on each date), prices 6,000+ US stocks daily including ones that later delisted, and tests investing ideas across 2016–2024 in three separate eras after trading costs. 160 versions of 19 ideas tested: scores are luck-adjusted with a deflated Sharpe ratio, every idea is re-checked on 2013–2015 data it never saw, and 2025 stays sealed as a final exam. The best idea grew 21.0%/yr in the backtest vs 14.5% for the S&P 500 and 14.8% for Berkshire; the survivors are now tracked live with simulated money on a public dashboard.",
+      "title": "Fund Lab — Market Terminal and Stock Research Lab",
+      "kicker": "Live dashboard · Rust lab + Python terminal",
+      "summary": "A Bloomberg-style market terminal and a Rust research lab that tests stock-picking ideas on 10 years of SEC data; the survivors race Berkshire and BlackRock live with simulated money.",
+      "description": "One project in two parts. The research lab, written in Rust, runs 24/7 on my own server: it reads every US company's SEC filings point-in-time (only what was public on each date), prices 6,000+ US stocks daily including ones that later delisted, and tests investing ideas across 2016–2024 in three separate eras after trading costs. 160 versions of 19 ideas tested: scores are luck-adjusted with a deflated Sharpe ratio, every idea is re-checked on 2013–2015 data it never saw, and 2025 stays sealed as a final exam. The best idea grew 21.0%/yr in the backtest vs 14.5% for the S&P 500 and 14.8% for Berkshire; the survivors are now tracked live with simulated money on a public dashboard. The market terminal, written in Python on FastAPI + WebSockets, is a Bloomberg-style web terminal: live quotes, a 500-stock scanner, options analytics, macro screens and a paper-trading ticket, over a 10-year bar warehouse with a no-look-ahead backtest engine, a survivorship-bias-free universe and 135 pytest tests in GitHub Actions.",
       "tags": [
         "Rust",
+        "Python",
+        "FastAPI",
+        "WebSockets",
         "SQLite",
+        "pandas",
         "SEC EDGAR",
         "Backtesting",
+        "GitHub Actions",
         "systemd",
         "nginx",
         "SVG charts"
@@ -195,16 +200,19 @@
       "image": "/img/projects/fund-lab.jpg",
       "live": "https://stock-terminal.keepsrunning.com",
       "liveLabel": "stock-terminal.keepsrunning.com",
-      "note": "Private repo: results and live picks are public, the strategy rules are not.",
+      "note": "Private repo: results and live picks are public, the strategy rules are not. Walkthrough on request.",
       "ratio": 0.625,
-      "featured": true
+      "featured": true,
+      "image2": "/img/projects/market-terminal.jpg",
+      "image2Alt": "Market Terminal screenshot",
+      "demoRequest": "mailto:woooj02@gmail.com?subject=Demo%20request%3A%20Fund%20Lab"
     },
     {
       "id": "interleave",
       "title": "Interleave — Find and Replay Timing Bugs on QNX 8",
       "kicker": "Built for the QNX Global Hackathon · Dec 2026",
       "summary": "Finds the timing bugs normal tests miss in QNX services, replays them 20/20, and checks the fix against every order in the search.",
-      "description": "Some bugs only appear when processes run in one unlucky order, like a sensor service that restarts and passes an old reading on as new. Interleave pauses each worker at checkpoints using QNX message passing (MsgSend/MsgReply) and controls who runs next. On QNX 8.0 it found a real S-CORE automotive bug that passed 1,000 of 1,000 normal test runs, on try 5; replayed it 20 out of 20 times; and confirmed the upstream fix across every order in the same bounded search. Seven verified QNX cases, including three sensor races and a resource-manager driver. C++17 cross-compiled with q++, Python tooling, QEMU/KVM target.",
+      "description": "Some bugs only appear when processes run in one unlucky order, like a sensor service that restarts and passes an old reading on as new. Interleave pauses each worker at checkpoints using QNX message passing (MsgSend/MsgReply) and controls who runs next. On QNX 8.0 it caught a known Eclipse S-CORE automotive timing bug that passed 1,000 of 1,000 normal test runs, on try 5; replayed it 20 out of 20 times; and confirmed the upstream fix across every order in the same bounded search. Seven verified QNX cases, including three sensor races and a resource-manager driver. C++17 cross-compiled with q++, Python tooling, QEMU/KVM target.",
       "tags": [
         "C++17",
         "QNX 8.0",
@@ -471,28 +479,6 @@
       "githubLabel": "GitLab",
       "video": "https://youtu.be/GmAZz8Q5rkY",
       "ratio": 0.6667
-    },
-    {
-      "id": "market-terminal",
-      "title": "Market Terminal — Quant Research Platform",
-      "kicker": "Private · quant research platform",
-      "summary": "Bloomberg-style terminal: live quotes, scanner, options, paper trading.",
-      "description": "A Bloomberg-style web terminal (live quotes, 500-stock scanner, options analytics, macro screens, paper-trading ticket) on FastAPI + WebSockets, over a 10-year bar warehouse with a no-look-ahead backtest engine. The engine uses a survivorship-bias-free universe and a deflated Sharpe ratio. 135 pytest tests in GitHub Actions. Private repo.",
-      "tags": [
-        "Python",
-        "FastAPI",
-        "WebSockets",
-        "SQLite",
-        "pandas",
-        "GitHub Actions"
-      ],
-      "categories": [
-        "Data & Quant"
-      ],
-      "image": "/img/projects/market-terminal.jpg",
-      "note": "Private repo: walkthrough on request.",
-      "ratio": 0.625,
-      "demoRequest": "mailto:woooj02@gmail.com?subject=Demo%20request%3A%20Market%20Terminal"
     },
     {
       "id": "job-agent",

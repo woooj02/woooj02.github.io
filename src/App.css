@@ -422,6 +422,7 @@ section {
 .tile--caption { display: flex; flex-direction: column; gap: 2px; padding: 16px 4px 0; }
 .tile--title { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; color: var(--text); }
 .tile--kicker { font-size: 13px; color: var(--faint); }
+.tile--line { font-size: 13.5px; line-height: 1.4; color: var(--muted); margin: 2px 0 1px; }
 
 .tile--open {
   position: absolute;
@@ -490,6 +491,7 @@ section {
 
 .modal--media { background: var(--surface); border-bottom: 1px solid var(--border); }
 .modal--media img { display: block; width: 100%; height: auto; }
+.modal--media img + img { border-top: 1px solid var(--border); }
 
 .modal--type {
   display: flex;
@@ -1172,3 +1174,56 @@ a.cell:hover, .cell:hover { box-shadow: var(--lb-shadow-hi); border-color: #cfd9
 
 /* home gallery: link to the full list */
 .gallery--more { margin-top: 40px; text-align: center; }
+
+/* ============================================================
+   Job-focused pages (/swe, /ai, /data, /analytics, /systems)
+   ============================================================ */
+.focus--hero { padding-bottom: 56px; }
+.focus--intro { max-width: 640px; }
+.facts { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 1040px; margin: 52px 0 0; padding: 0; text-align: left; }
+.facts--item { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; background: var(--bg-raised); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--lb-shadow); }
+.facts--value { font-size: 26px; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; color: var(--text); }
+.facts--label { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.focus .gallery--section { padding-top: 40px; padding-bottom: 80px; }
+.focus--about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; padding-top: 40px; padding-bottom: 120px; border-top: 1px solid var(--border); }
+.focus--exp { margin-top: 0; }
+.focus--skills .skills--groups { gap: 22px; }
+@media (max-width: 1024px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .focus--about { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 640px) {
+  .facts { gap: 10px; margin-top: 40px; }
+  .facts--item { padding: 14px 16px; border-radius: 14px; }
+  .facts--value { font-size: 21px; }
+  .facts--label { font-size: 12.5px; }
+  .focus--hero .hero--eyebrow { border-radius: 16px; text-align: left; line-height: 1.45; }
+}
+
+/* Job-focused pages: projects as board cards */
+.work { padding-top: 8px; }
+.work .cell { grid-column: span var(--span, 6); }
+.cell--line { margin-bottom: 10px; }
+.cell--proj { padding: 0; }
+.cell--proj .cell--body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.cell--proj .cell--top { margin-bottom: 0; }
+.cell--proj .shot { position: relative; height: 260px; overflow: hidden; background: #0f1222; border-bottom: 1px solid var(--lb-line); }
+.cell--proj .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 1.2s var(--lb-ease); }
+.cell--proj:hover .shot img { transform: scale(1.04); }
+.shot--type { display: flex; align-items: flex-end; padding: 26px 28px; }
+.shot--type span { font-size: 40px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05; }
+.cell--plain { border-top: 4px solid var(--accent, var(--lb-line)); }
+.proj--big { display: flex; align-items: baseline; gap: 10px; font-size: 48px; font-weight: 700; letter-spacing: -.05em; line-height: 1; margin: 10px 0 6px; }
+.proj--big span:last-child { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--lb-muted); }
+.cell--proj .tags { margin-top: auto; padding-top: 6px; }
+.proj--go { font-size: 13px; margin-top: 4px; }
+.work .cell--shayaak .shot { height: 300px; }
+@media (max-width: 1024px) {
+  .work .cell { grid-column: span 6; }
+  .work .cell--proj .shot, .work .cell--shayaak .shot { height: 220px; }
+}
+@media (max-width: 640px) {
+  .work .cell { grid-column: span 12; }
+  .cell--proj .cell--body { padding: 18px; }
+  .work .cell--proj .shot, .work .cell--shayaak .shot { height: 200px; }
+}

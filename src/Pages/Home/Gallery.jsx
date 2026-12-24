@@ -22,13 +22,14 @@ function useColumnCount() {
 
 // Place each tile in the currently shortest column, so the reading order stays
 // roughly row by row (most important first) while the columns stay balanced.
-function layout(items, n) {
+// With `inOrder`, tiles go left to right, row by row, so a set order is kept exactly.
+function layout(items, n, inOrder = false) {
   const cols = Array.from({ length: n }, () => ({ h: 0, items: [] }));
   let typeIndex = 0;
-  items.forEach((item) => {
+  items.forEach((item, i) => {
     const typeHeight = item.image ? null : TYPE_HEIGHTS[typeIndex++ % TYPE_HEIGHTS.length];
     const height = typeHeight || 380 * (item.ratio || 0.625);
-    const col = cols.reduce((a, b) => (b.h < a.h - 1 ? b : a));
+    const col = inOrder ? cols[i % n] : cols.reduce((a, b) => (b.h < a.h - 1 ? b : a));
     col.items.push({ item, typeHeight });
     col.h += height + 70;
   });
@@ -45,7 +46,9 @@ export function inkFor(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#111111" : "#ffffff";
 }
 
-function Tile({ item, typeHeight, onOpen }) {
+function Tile({ item, typeHeight, onOpen, line }) {
+  // on the job-focused pages a role line replaces the "Earlier work" label
+  const kicker = line && item.kicker === "Earlier work" ? null : item.kicker;
   return (
     <button type="button" className="tile" onClick={() => onOpen(item.id)}>
       {item.image ? (
@@ -57,36 +60,45 @@ function Tile({ item, typeHeight, onOpen }) {
           className="tile--media tile--type"
           style={{ background: item.color, color: inkFor(item.color), minHeight: typeHeight }}
         >
-          <span className="tile--type-kicker">{item.kicker}</span>
+          {kicker && <span className="tile--type-kicker">{kicker}</span>}
           <span className="tile--type-title">{tileTitle(item)}</span>
           <span className="tile--type-summary">{item.summary}</span>
         </span>
       )}
       <span className="tile--caption">
         <span className="tile--title">{tileTitle(item)}</span>
-        <span className="tile--kicker">{item.kicker}</span>
+        {line && <span className="tile--line">{line}</span>}
+        {kicker && <span className="tile--kicker">{kicker}</span>}
       </span>
       <span className="tile--open" aria-hidden="true">View ↗</span>
     </button>
   );
 }
 
+// Old project ids that were folded into another project; their links open the merged one.
+const ALIAS = { "market-terminal": "fund-lab" };
+
 // The six projects shown on the home page; /projects has all of them.
 const HOME_PICKS = ["shayaak", "woundtrace", "sandbox-city", "interleave", "waive", "keepsrunning"];
 
-export default function Gallery({ heading, eyebrow, sub, picks = false }) {
+// `ids` shows exactly these projects in this order (earlier work included) and `extra`
+// adds items that are not in index.json; the job-focused pages use both.
+export default function Gallery({ heading, eyebrow, sub, picks = false, ids = null, extra = [], maxColumns = 3, lines = {} }) {
   const [params, setParams] = useSearchParams();
   const active = params.get("c") || "All";
-  const openId = params.get("p");
+  const openId = ALIAS[params.get("p")] || params.get("p");
   const projects = data.projects.filter((p) => !p.earlier);
   const earlier = { ...data.earlierWork, items: data.projects.filter((p) => p.earlier) };
-  const shown = picks
-    ? HOME_PICKS.map((id) => projects.find((p) => p.id === id)).filter(Boolean)
-    : active === "All"
-      ? [...projects.filter((p) => p.featured), earlier]
-      : projects.filter((p) => p.categories.includes(active));
-  const open = openId === earlier.id ? earlier : projects.find((p) => p.id === openId);
-  const columns = layout(shown, useColumnCount());
+  const findAny = (id) => extra.find((p) => p.id === id) || data.projects.find((p) => p.id === id);
+  const shown = ids
+    ? ids.map(findAny).filter(Boolean)
+    : picks
+      ? HOME_PICKS.map((id) => projects.find((p) => p.id === id)).filter(Boolean)
+      : active === "All"
+        ? [...projects.filter((p) => p.featured), earlier]
+        : projects.filter((p) => p.categories.includes(active));
+  const open = openId === earlier.id ? earlier : ids ? findAny(openId) : projects.find((p) => p.id === openId);
+  const columns = layout(shown, Math.min(useColumnCount(), maxColumns), Boolean(ids));
 
   const update = (key, value) => {
     const next = new URLSearchParams(params);
@@ -115,7 +127,7 @@ export default function Gallery({ heading, eyebrow, sub, picks = false }) {
         </div>
       )}
 
-      {!picks && <div className="filters" role="tablist" aria-label="Project categories">
+      {!picks && !ids && <div className="filters" role="tablist" aria-label="Project categories">
         {["All", ...data.categories].map((c) => (
           <button
             key={c}
@@ -135,7 +147,7 @@ export default function Gallery({ heading, eyebrow, sub, picks = false }) {
         {columns.map((col, i) => (
           <div className="masonry--col" key={i}>
             {col.items.map(({ item, typeHeight }) => (
-              <Tile key={item.id} item={item} typeHeight={typeHeight} onOpen={(id) => update("p", id)} />
+              <Tile key={item.id} item={item} typeHeight={typeHeight} line={lines[item.id]} onOpen={(id) => update("p", id)} />
             ))}
           </div>
         ))}

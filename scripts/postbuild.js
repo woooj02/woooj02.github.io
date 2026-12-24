@@ -9,6 +9,7 @@ const build = path.join(__dirname, "..", "build");
 const shell = fs.readFileSync(path.join(build, "index.html"), "utf8");
 const posts = JSON.parse(fs.readFileSync(path.join(build, "posts", "index.json"), "utf8"));
 const TITLES = require("../src/titles.json");
+const FOCUS = require("../src/data/focus.json");
 
 const pages = [
   { route: "/projects", description: "Shipped products, hackathon builds and open-source work by Aryan Neopane, with code and live demos." },
@@ -18,6 +19,9 @@ const pages = [
   { route: "/contact", description: "Email, GitHub and LinkedIn for Aryan Neopane, software engineer in Denver, CO." },
 ].map((p) => ({ ...p, title: TITLES[p.route] }));
 posts.forEach((p) => pages.push({ route: `/blog/${p.slug}`, title: `${p.title} — Aryan Neopane`, description: p.summary }));
+// Job-focused pages: shared by link only, so noindex and left out of the sitemap.
+Object.entries(FOCUS).forEach(([id, f]) =>
+  pages.push({ route: `/${id}`, title: f.title, description: f.description, image: f.og, noindex: true }));
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 function swap(html, re, value) {
@@ -25,7 +29,7 @@ function swap(html, re, value) {
   return html.replace(re, (_, a, b) => a + value + b);
 }
 
-pages.forEach(({ route, title, description }) => {
+pages.forEach(({ route, title, description, image, noindex }) => {
   const url = `${SITE}${route}/`;
   let html = shell;
   html = swap(html, /(<title>)[^<]*(<\/title>)/, esc(title));
@@ -34,13 +38,15 @@ pages.forEach(({ route, title, description }) => {
   html = swap(html, /(<meta property="og:description" content=")[^"]*(")/, esc(description));
   html = swap(html, /(<meta property="og:url" content=")[^"]*(")/, url);
   html = swap(html, /(<link rel="canonical" href=")[^"]*(")/, url);
+  if (image) html = swap(html, /(<meta property="og:image" content=")[^"]*(")/, `${SITE}${image}`);
+  if (noindex) html = swap(html, /()(<\/head>)/, '<meta name="robots" content="noindex"/>');
   const dir = path.join(build, route);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
 });
 
 fs.writeFileSync(path.join(build, "404.html"), swap(shell, /(<link rel="canonical" href=")[^"]*(")/, `${SITE}/`));
-const urls = [`${SITE}/`, ...pages.map((p) => `${SITE}${p.route}/`)];
+const urls = [`${SITE}/`, ...pages.filter((p) => !p.noindex).map((p) => `${SITE}${p.route}/`)];
 fs.writeFileSync(path.join(build, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-console.log(`postbuild: ${pages.length} route pages, 404.html, sitemap.xml`);
+console.log(`postbuild: ${pages.length} route pages (${pages.filter((p) => p.noindex).length} noindex), 404.html, sitemap.xml`);

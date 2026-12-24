@@ -1,8 +1,11 @@
 // Public resume served at aryanneopane.com/resume.pdf, in the locked resume format
 // (Calibri, blue name + section rules only, single contact line, inline titles).
 // Phone number is left off on purpose: this copy is public.
-// Build: NODE_PATH=<dir with docx> node resume/build_resume.js
+// Build: NODE_PATH=<dir with docx> node resume/build_resume.js [all]
 //        soffice --headless --convert-to pdf --outdir public resume/Aryan_Neopane_Resume.docx
+// The job-focused versions (content in resume/variants.js) become public/resume-<id>.pdf:
+//        for id in swe ai data analytics systems; do soffice --headless --convert-to pdf --outdir /tmp \
+//          resume/Aryan_Neopane_Resume_$id.docx && cp /tmp/Aryan_Neopane_Resume_$id.pdf public/resume-$id.pdf; done
 const fs = require("fs");
 const path = require("path");
 const { Document, Packer, Paragraph, TextRun, AlignmentType, BorderStyle,
@@ -164,14 +167,29 @@ const children = [
   ]),
 ];
 
-const doc = new Document({
-  styles: { default: { document: { run: { font: FONT, size: BODY } } } },
-  numbering: { config: [{ reference: "bullets", levels: [{
-    level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
-    style: { paragraph: { indent: { left: 280, hanging: 220 } } } }] }] },
-  sections: [{ properties: { page: { size: { width: 12240, height: 15840 },
-    margin: { top: 864, right: 1008, bottom: 864, left: 1008 } } }, children }],
-});
+function save(kids, name) {
+  const doc = new Document({
+    styles: { default: { document: { run: { font: FONT, size: BODY } } } },
+    numbering: { config: [{ reference: "bullets", levels: [{
+      level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
+      style: { paragraph: { indent: { left: 280, hanging: 220 } } } }] }] },
+    sections: [{ properties: { page: { size: { width: 12240, height: 15840 },
+      margin: { top: 864, right: 1008, bottom: 864, left: 1008 } } }, children: kids }],
+  });
+  const out = path.join(__dirname, name);
+  return Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(out, buf); console.log(out); });
+}
 
-const out = path.join(__dirname, "Aryan_Neopane_Resume.docx");
-Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(out, buf); console.log(out); });
+// `node build_resume.js` builds the general resume (public/resume.pdf).
+// `node build_resume.js all` (or swe, ai, data, analytics, systems) builds the job-focused ones.
+const wanted = process.argv.slice(2);
+if (!wanted.length) save(children, "Aryan_Neopane_Resume.docx");
+else {
+  const VARIANTS = require("./variants")({ tr, link, bullet, line, skill, project, role, sectionHeader,
+    Paragraph, TextRun, AlignmentType, BLUE, FONT, NAME_SZ });
+  const ids = wanted.includes("all") ? Object.keys(VARIANTS) : wanted;
+  ids.forEach((id) => {
+    if (!VARIANTS[id]) throw new Error(`unknown resume variant: ${id}`);
+    save(VARIANTS[id], `Aryan_Neopane_Resume_${id}.docx`);
+  });
+}

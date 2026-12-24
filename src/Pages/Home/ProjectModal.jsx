@@ -28,6 +28,7 @@ export default function ProjectModal({ item, onClose }) {
         {item.image ? (
           <div className="modal--media">
             <img src={item.image} alt={`${shortTitle(item.title)} screenshot`} />
+            {item.image2 && <img src={item.image2} alt={item.image2Alt || `${shortTitle(item.title)} second screenshot`} loading="lazy" />}
           </div>
         ) : (
           <div className="modal--media modal--type" style={{ background: item.color, color: inkFor(item.color) }}>
@@ -49,7 +50,7 @@ export default function ProjectModal({ item, onClose }) {
                   </div>
                   {sub.github && (
                     <a href={sub.github} target="_blank" rel="noopener noreferrer" className="card--link">
-                      Code ↗
+                      {sub.linkLabel || "Code ↗"}
                     </a>
                   )}
                 </li>

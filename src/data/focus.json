@@ -1,0 +1,540 @@
+{
+  "swe": {
+    "title": "Aryan Neopane — Software Engineer, Denver",
+    "description": "Software engineer in Denver who ships and operates what he builds: a wellness app live on the web and the App Store, and a C++ tool on QNX that replays timing bugs 20 of 20 times.",
+    "eyebrow": "Software engineer · Denver, CO or remote · U.S. citizen · Open to full-time roles",
+    "headline": [
+      "Built, shipped",
+      "and still running."
+    ],
+    "intro": "I'm Aryan, a software engineer who ships and operates what I build. My wellness app is live on the web and the App Store, and my C++ tool on QNX caught a known automotive timing bug that had passed 1,000 of 1,000 normal test runs.",
+    "facts": [
+      [
+        "Live",
+        "on the web and the iOS App Store (Shayaak)"
+      ],
+      [
+        "250+",
+        "backend tests on Shayaak"
+      ],
+      [
+        "20 of 20",
+        "replays of a known automotive timing bug"
+      ],
+      [
+        "4",
+        "PRs merged into MLflow"
+      ]
+    ],
+    "projects": [
+      "shayaak",
+      "keepsrunning",
+      "interleave",
+      "fund-lab",
+      "sandbox-city",
+      "mlflow"
+    ],
+    "lines": {
+      "shayaak": "Shipped through App Store review and run solo on my own Linux server, with 250+ backend tests",
+      "keepsrunning": "FastAPI engine with AWS email intake, Stripe billing and 149 offline tests",
+      "interleave": "C++17 on QNX 8.0: replays a known automotive timing bug 20 of 20 times",
+      "fund-lab": "Rust system running 24/7 on my own server, plus a Python and FastAPI web terminal",
+      "sandbox-city": "Crash-safe payment journal: a test kills the process mid-capture and the customer is charged exactly once",
+      "mlflow": "Four PRs merged into a large Python codebase after maintainer review, each with regression tests"
+    },
+    "skills": [
+      {
+        "label": "Languages",
+        "items": [
+          "Python",
+          "TypeScript / JavaScript",
+          "C++17",
+          "SQL",
+          "Bash",
+          "Swift (StoreKit 2)"
+        ]
+      },
+      {
+        "label": "Web and backend",
+        "items": [
+          "React",
+          "Node.js",
+          "Express",
+          "Fastify",
+          "Next.js",
+          "FastAPI",
+          "WebSockets",
+          "Pydantic"
+        ]
+      },
+      {
+        "label": "Mobile and payments",
+        "items": [
+          "Capacitor (native iOS)",
+          "App Store review and release",
+          "Apple In-App Purchase",
+          "Stripe",
+          "PayPal Orders v2 (sandbox)"
+        ]
+      },
+      {
+        "label": "Infrastructure",
+        "items": [
+          "Linux",
+          "nginx",
+          "systemd",
+          "Docker",
+          "Kubernetes",
+          "GitHub Actions",
+          "AWS (Lambda, S3, SES)",
+          "cron"
+        ]
+      },
+      {
+        "label": "Data and testing",
+        "items": [
+          "PostgreSQL",
+          "SQLite",
+          "Redis",
+          "Node test runner",
+          "pytest",
+          "TDD",
+          "QNX 8.0"
+        ]
+      }
+    ],
+    "resume": "/resume-swe.pdf",
+    "og": "/og-swe.png",
+    "ogLine": "Shayaak on the App Store · 250+ backend tests · 4 PRs merged into MLflow"
+  },
+  "ai": {
+    "title": "Aryan Neopane — AI Engineer, Denver",
+    "description": "AI engineer in Denver who builds agents where plain code checks every action, tests them with scored evals, and has four pull requests merged into MLflow's tracing.",
+    "eyebrow": "AI engineer · Denver, CO or remote · U.S. citizen · Open to full-time roles",
+    "headline": [
+      "The model decides.",
+      "Code checks."
+    ],
+    "intro": "I'm Aryan. I build AI agents where plain code checks what the model wants to do before it happens. I test them with scored evals, and four of my pull requests are merged into MLflow's tracing.",
+    "facts": [
+      [
+        "45 of 45",
+        "scored LLM eval cases passing (Oct 2026)"
+      ],
+      [
+        "149",
+        "offline tests on Keeps Running"
+      ],
+      [
+        "16-tool",
+        "agent layer in Shayaak"
+      ],
+      [
+        "4",
+        "PRs merged into MLflow"
+      ]
+    ],
+    "projects": [
+      "keepsrunning",
+      "mlflow",
+      "shayaak",
+      "waive",
+      "sandbox-city",
+      "woundtrace"
+    ],
+    "lines": {
+      "keepsrunning": "The model decides and code gates every action; 45 of 45 scored eval cases pass",
+      "mlflow": "Fixed how MLflow traces Mistral and Groq calls: tool definitions, streaming and async",
+      "shayaak": "16-tool agent layer: the model decides, deterministic server code executes",
+      "waive": "Nemotron writes each policy as formal logic; the Z3 prover checks it against state law",
+      "sandbox-city": "Tests an agent against 16 attack cases, then enforces the winning rulebook at checkout",
+      "woundtrace": "Amazon Bedrock agent with 9 tools; a human approves every alert"
+    },
+    "skills": [
+      {
+        "label": "Agents",
+        "items": [
+          "Multi-agent systems",
+          "Tool calling",
+          "MCP servers",
+          "Human-in-the-loop approval",
+          "Structured outputs with schema validation",
+          "RAG retrieval"
+        ]
+      },
+      {
+        "label": "Evaluation and reliability",
+        "items": [
+          "Scored LLM eval sets",
+          "Offline regression tests with fake models",
+          "Hallucination controls",
+          "MLflow tracing (contributor)"
+        ]
+      },
+      {
+        "label": "Models",
+        "items": [
+          "Anthropic Claude API",
+          "Amazon Bedrock",
+          "Together AI",
+          "Google Gemini",
+          "NVIDIA Nemotron",
+          "OpenAI API",
+          "Ollama"
+        ]
+      },
+      {
+        "label": "Engineering",
+        "items": [
+          "Python",
+          "FastAPI",
+          "Pydantic",
+          "TypeScript",
+          "Node.js",
+          "Z3 SMT solver",
+          "RapidOCR"
+        ]
+      },
+      {
+        "label": "Operations",
+        "items": [
+          "Linux",
+          "nginx",
+          "systemd",
+          "AWS (Lambda, SES, S3, SNS)",
+          "GitHub Actions",
+          "pytest"
+        ]
+      }
+    ],
+    "resume": "/resume-ai.pdf",
+    "og": "/og-ai.png",
+    "ogLine": "45 of 45 scored eval cases · 16-tool agent layer · 4 PRs merged into MLflow"
+  },
+  "data": {
+    "title": "Aryan Neopane — Data Science and Machine Learning, Denver",
+    "description": "Data science and machine learning in Denver: data pipelines and models tested on data they have never seen, from a wound-segmentation model to a stock research lab on 10 years of SEC data.",
+    "eyebrow": "Data science and machine learning · Denver, CO or remote · U.S. citizen · Open to full-time roles",
+    "headline": [
+      "Numbers that",
+      "hold up."
+    ],
+    "intro": "I'm Aryan. I build data pipelines and models, then test them on data they have never seen: a vision model scored on clinical wound photos, and a stock research lab built on 10 years of SEC filings.",
+    "facts": [
+      [
+        "0.82 Dice",
+        "on 200 expert-annotated wound photos"
+      ],
+      [
+        "0",
+        "false outlines on 1,378 healthy-foot photos"
+      ],
+      [
+        "160",
+        "strategy versions tested"
+      ],
+      [
+        "5,000+",
+        "transactions through my supply chain pipeline"
+      ]
+    ],
+    "projects": [
+      "woundtrace",
+      "fund-lab",
+      "mlflow",
+      "supply-chain",
+      "lumen",
+      "job-agent"
+    ],
+    "lines": {
+      "woundtrace": "PyTorch segmenter: Dice 0.82 on 200 expert-annotated photos, zero false outlines on 1,378 healthy-foot photos",
+      "fund-lab": "160 strategy versions with luck-adjusted scores, every idea re-checked on data it never saw",
+      "mlflow": "Four merged PRs to the tracing in MLflow, the open-source ML platform",
+      "supply-chain": "Four anomaly detectors combined; Holt-Winters and ARIMA forecasts checked against holdouts",
+      "lumen": "Leak-free, cross-validated AutoML and Isolation Forest screening on any dataset",
+      "job-agent": "Listings from 6 job-board APIs, scored by an LLM with hard-rejection guardrails"
+    },
+    "stats": {
+      "supply-chain": [
+        "5,000+",
+        "transactions through the pipeline"
+      ],
+      "lumen": [
+        "10/10",
+        "engine tests passing"
+      ],
+      "job-agent": [
+        "6",
+        "job-board APIs"
+      ]
+    },
+    "skills": [
+      {
+        "label": "Machine learning",
+        "items": [
+          "PyTorch",
+          "scikit-learn (Pipeline, ColumnTransformer)",
+          "OpenCV",
+          "CNNs",
+          "AutoML",
+          "NLP"
+        ]
+      },
+      {
+        "label": "Statistics",
+        "items": [
+          "Isolation Forest",
+          "Elliptic Envelope",
+          "Z-score and IQR",
+          "Holt-Winters",
+          "ARIMA",
+          "Statistical modeling"
+        ]
+      },
+      {
+        "label": "Python data stack",
+        "items": [
+          "Pandas",
+          "NumPy",
+          "SciPy",
+          "matplotlib",
+          "seaborn"
+        ]
+      },
+      {
+        "label": "Data engineering",
+        "items": [
+          "SQL",
+          "ETL pipelines",
+          "PostgreSQL",
+          "SQLite",
+          "Redis",
+          "Pydantic validation"
+        ]
+      },
+      {
+        "label": "Apps and dashboards",
+        "items": [
+          "Plotly Dash",
+          "Streamlit",
+          "FastAPI",
+          "Amazon Bedrock",
+          "AWS Lambda"
+        ]
+      }
+    ],
+    "resume": "/resume-data.pdf",
+    "og": "/og-data.png",
+    "ogLine": "0.82 Dice on held-out photos · 160 strategy versions tested · 5,000+ transactions"
+  },
+  "analytics": {
+    "title": "Aryan Neopane — Data Analytics, Denver",
+    "description": "Data analytics and BI in Denver: SQL, Excel, Power BI and Tableau, ETL with validation, anomaly detection, and dashboards people can act on.",
+    "eyebrow": "Data analytics and BI · Denver, CO or remote · U.S. citizen · Open to full-time roles",
+    "headline": [
+      "Messy data in.",
+      "Clear answers out."
+    ],
+    "intro": "I'm Aryan. I turn raw data into dashboards and reports people can act on. Before software I managed a store, where I used daily sales and inventory numbers in Excel to help grow revenue 25% over two years.",
+    "facts": [
+      [
+        "5,000+",
+        "transactions processed"
+      ],
+      [
+        "6-page",
+        "interactive dashboard"
+      ],
+      [
+        "4",
+        "anomaly detection methods combined"
+      ],
+      [
+        "+25%",
+        "store revenue over two years"
+      ]
+    ],
+    "projects": [
+      "supply-chain",
+      "lumen",
+      "fund-lab",
+      "job-agent"
+    ],
+    "lines": {
+      "supply-chain": "6-page Plotly Dash dashboard with KPI monitoring and drill-down filters over 5,000+ transactions",
+      "lumen": "Any uploaded dataset becomes KPIs, plain-English insights and charts, with a SQL sandbox",
+      "fund-lab": "Live public dashboard racing the strategies against the S&P 500, with simulated money",
+      "job-agent": "Listings from 6 job-board APIs deduplicated, cleaned and validated into SQLite"
+    },
+    "stats": {
+      "supply-chain": [
+        "5,000+",
+        "transactions through the pipeline"
+      ],
+      "lumen": [
+        "10/10",
+        "engine tests passing"
+      ],
+      "job-agent": [
+        "6",
+        "job-board APIs"
+      ]
+    },
+    "skills": [
+      {
+        "label": "Analysis and BI",
+        "items": [
+          "SQL",
+          "Excel (Pivot Tables, VLOOKUP, INDEX/MATCH, SUMIF)",
+          "Power BI (DAX)",
+          "Tableau",
+          "Python (Pandas)",
+          "Plotly Dash",
+          "Streamlit"
+        ]
+      },
+      {
+        "label": "Data engineering",
+        "items": [
+          "ETL pipelines",
+          "PostgreSQL",
+          "MySQL",
+          "SQLite",
+          "Pydantic validation",
+          "Structured logging"
+        ]
+      },
+      {
+        "label": "Statistics",
+        "items": [
+          "Z-score and IQR",
+          "Isolation Forest",
+          "Elliptic Envelope",
+          "Holt-Winters",
+          "ARIMA"
+        ]
+      },
+      {
+        "label": "Reporting",
+        "items": [
+          "matplotlib",
+          "seaborn",
+          "PowerPoint",
+          "Slack and email alerting"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "date": "Aug 2020 – Dec 2022",
+        "role": "Store Manager, Gem Store, Denver",
+        "text": "Grew revenue 25% over two years through daily reconciliation, sales reporting and inventory analytics in Excel."
+      }
+    ],
+    "resume": "/resume-analytics.pdf",
+    "og": "/og-analytics.png",
+    "ogLine": "SQL · Excel · Power BI · Tableau · 5,000+ transactions · +25% store revenue"
+  },
+  "systems": {
+    "title": "Aryan Neopane — Systems and Embedded Engineering, Denver",
+    "description": "Systems and embedded engineering in Denver: CS team lead on a University Rover Challenge entry, and a C++17 tool on QNX 8.0 that replays timing bugs 20 of 20 times.",
+    "eyebrow": "Systems and embedded engineering · Denver, CO · U.S. citizen · Open to full-time roles",
+    "headline": [
+      "From requirements",
+      "to tested hardware."
+    ],
+    "intro": "I'm Aryan. I led the CS team on our University Rover Challenge entry, taking sensor subsystems from requirements through hardware integration and test. I also built a C++ tool on QNX that catches timing bugs normal testing misses.",
+    "facts": [
+      [
+        "CS lead",
+        "University Rover Challenge team"
+      ],
+      [
+        "Try 5",
+        "caught a known timing bug that passed 1,000 of 1,000 normal runs"
+      ],
+      [
+        "20 of 20",
+        "replays of that bug"
+      ],
+      [
+        "7",
+        "verified QNX cases"
+      ]
+    ],
+    "projects": [
+      "interleave",
+      "mars-rover",
+      "woundtrace",
+      "smart-home",
+      "sandbox-city",
+      "taskforge"
+    ],
+    "lines": {
+      "interleave": "QNX 8.0 on a QEMU target: caught a known automotive timing bug that passed 1,000 of 1,000 normal runs",
+      "mars-rover": "CS lead from requirements through integration and test; C++ over UART/SPI/I2C",
+      "woundtrace": "Serverless on AWS Lambda; rejects tilted or blurred photos with a retake instruction",
+      "smart-home": "Arduino and ESP32 linked over SPI; a timer interrupt refreshes the display every 3 seconds",
+      "sandbox-city": "Fault-injection test: the process is killed mid-capture and the customer is still charged exactly once",
+      "taskforge": "gRPC services and Kafka event sourcing on Kubernetes, traced with OpenTelemetry"
+    },
+    "skills": [
+      {
+        "label": "Systems and embedded",
+        "items": [
+          "C++17",
+          "QNX 8.0",
+          "ROS2",
+          "UART / SPI / I2C",
+          "SysML",
+          "MATLAB/Simulink",
+          "Python",
+          "Linux"
+        ]
+      },
+      {
+        "label": "Hardware and debugging",
+        "items": [
+          "Arduino",
+          "ESP32",
+          "Raspberry Pi",
+          "Logic analyzers",
+          "gdb"
+        ]
+      },
+      {
+        "label": "Robotics",
+        "items": [
+          "Hybrid A*",
+          "Pure Pursuit",
+          "MPC",
+          "PID",
+          "Gazebo",
+          "URDF/Xacro"
+        ]
+      },
+      {
+        "label": "Distributed systems",
+        "items": [
+          "gRPC",
+          "Kafka",
+          "Docker",
+          "Kubernetes",
+          "OpenTelemetry",
+          "Prometheus"
+        ]
+      },
+      {
+        "label": "Security",
+        "items": [
+          "Cybersecurity and Secure Computing Certificate",
+          "Secure SDLC",
+          "TLS/HTTPS"
+        ]
+      }
+    ],
+    "resume": "/resume-systems.pdf",
+    "og": "/og-systems.png",
+    "ogLine": "C++17 · QNX 8.0 · ROS2 · UART/SPI/I2C · University Rover Challenge CS lead"
+  }
+}

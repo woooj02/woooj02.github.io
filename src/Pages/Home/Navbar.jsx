@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { FOCUS, currentFocus } from "../Focus/focus";
 
 const navLinks = [
   { label: "Projects", to: "/projects" },
@@ -14,6 +15,11 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const closeMenu = () => setNavActive(false);
+  // On a job-focused page (or after leaving one), Resume and the logo follow that page.
+  const { pathname } = useLocation();
+  const focus = currentFocus(pathname);
+  const resume = focus ? FOCUS[focus].resume : "/resume.pdf";
+  const links = focus ? navLinks.filter((l) => l.to !== "/hire") : navLinks;
 
   useEffect(() => {
     const handleResize = () => { if (window.innerWidth > 900) closeMenu(); };
@@ -29,7 +35,7 @@ function Navbar() {
 
   return (
     <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-      <Link to="/" className="navbar--logo" onClick={closeMenu}>
+      <Link to={focus ? `/${focus}` : "/"} className="navbar--logo" onClick={closeMenu}>
         <span className="navbar--logo-mark" aria-hidden="true">A</span>
         Aryan Neopane
       </Link>
@@ -46,7 +52,7 @@ function Navbar() {
 
       <div className={`navbar--items ${navActive ? "active" : ""}`}>
         <ul>
-          {navLinks.map(({ label, to }) => (
+          {links.map(({ label, to }) => (
             <li key={to}>
               <NavLink
                 to={to}
@@ -61,7 +67,7 @@ function Navbar() {
           ))}
           <li>
             <a
-              href="/resume.pdf"
+              href={resume}
               target="_blank"
               rel="noopener noreferrer"
               className="navbar--content navbar--resume"

@@ -11,12 +11,16 @@ import ContactMe from "./Pages/Home/ContactMe";
 import Hire from "./Pages/Home/Hire";
 import Footer from "./Pages/Home/Footer";
 import BlogPost from "./Pages/Blog/Post";
+import FocusPage from "./Pages/Focus/FocusPage";
+import { FOCUS, rememberFocus } from "./Pages/Focus/focus";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    const title = TITLES[pathname.replace(/(.)\/+$/, "$1")];
+    rememberFocus(pathname);
+    const route = pathname.replace(/(.)\/+$/, "$1");
+    const title = TITLES[route] || FOCUS[route.slice(1)]?.title;
     if (title) document.title = title; // blog posts set their own
   }, [pathname]);
   return null;
@@ -36,6 +40,9 @@ function App() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/hire" element={<main className="page"><Hire /></main>} />
           <Route path="/contact" element={<main className="page"><ContactMe /></main>} />
+          {Object.keys(FOCUS).map((id) => (
+            <Route key={id} path={`/${id}`} element={<FocusPage id={id} />} />
+          ))}
           <Route path="*" element={<Home />} />
         </Routes>
         <Footer />

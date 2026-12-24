@@ -6,7 +6,7 @@ import { useLive, pct, nice, compact, FUND_SITE, MLFLOW_PRS } from "./live";
 
 const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-function useInView() {
+export function useInView() {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -95,12 +95,92 @@ function useDemoChecks(items) {
 
 
 
-export default function LiveBoard() {
-  const { fund, mlflow, yt, live } = useLive();
-  const [ref, run] = useInView();
+const LinkOr = ({ to, href, ...rest }) => (to ? <Link to={to} {...rest} /> : <a href={href} target="_blank" rel="noopener noreferrer" {...rest} />);
+
+// The board's cards, shared with the job-focused pages (which pass their own line, link and position).
+export function ShayaakCell({ i = 0, to = "/?p=shayaak", text, style }) {
+  const img = data.projects.find((p) => p.id === "shayaak")?.image;
+  return (
+    <Link className="cell cell--shayaak" to={to} style={{ "--i": i, ...style }}>
+      <div className="shot"><img src={img} alt="Shayaak app" loading="lazy" /></div>
+      <div className="cell--body">
+        <div className="cell--top">
+          <span className="cell--name">Shayaak</span>
+          <span className="pill pill--live"><span className="live-dot" />Live on the App Store</span>
+        </div>
+        <p className="cell--text">{text || "A wellness app with an AI companion that calls 16 tools. Designed, built, shipped through App Store review and run solo, web and iOS."}</p>
+        <div className="tags"><span>React</span><span>Swift</span><span>Node</span><span>Stripe + Apple IAP</span><span>250+ tests</span></div>
+      </div>
+    </Link>
+  );
+}
+
+export function FundCell({ run, i = 1, line, style }) {
+  const { fund, live } = useLive();
   const n = fund.me.length;
   const me = fund.me[n - 1] - 1, spy = fund.spy[n - 1] - 1;
-  const byId = Object.fromEntries(data.projects.map((p) => [p.id, p]));
+  return (
+    <a className="cell cell--fund" href={FUND_SITE} target="_blank" rel="noopener noreferrer" style={{ "--i": i, ...style }}>
+      <div className="cell--top">
+        <span className="cell--name">Fund Lab</span>
+        <span className={`pill ${live ? "pill--live" : ""}`}>{live && <span className="live-dot" />}{live ? `Live · ${nice(fund.through)} close` : `As of ${nice(fund.through)}`}</span>
+      </div>
+      {line && <p className="cell--text cell--line">{line}</p>}
+      <p className="cell--eyebrow">Simulated $100M account, no real money. Picks made by my Rust research lab since {nice(fund.start)}.</p>
+      <div className="fund--big"><CountUp run={run} to={me} fmt={(x) => pct(x)} /> <span>since {nice(fund.start)}</span></div>
+      <div className="fund--chips">
+        <span className="chip">S&amp;P 500 {pct(spy, 2)}</span>
+        <span className="chip">Berkshire {pct(fund.brk[n - 1] - 1, 2)}</span>
+      </div>
+      <Race fund={fund} run={run} />
+      <div className="legend"><i className="lg lg--me" />Fund Lab <i className="lg lg--spy" />S&amp;P 500 <i className="lg lg--brk" />Berkshire</div>
+      <div className="cell--foot">
+        <span><b>{pct(fund.cagr)}/yr</b> backtest 2016–24 vs S&amp;P {pct(fund.spyCagr)} · {fund.versions} strategies tested · {fund.stocks.toLocaleString("en-US")} stocks daily</span>
+        <span className="cell--go">Open dashboard ↗</span>
+      </div>
+    </a>
+  );
+}
+
+export function KeepsRunningCell({ i = 2, to = "/?p=keepsrunning", text, style }) {
+  return (
+    <Link className="cell cell--kr" to={to} style={{ "--i": i, ...style }}>
+      <div className="cell--top">
+        <span className="cell--name">Keeps Running</span>
+        <span className="pill">Founder</span>
+      </div>
+      <p className="cell--text">{text || "Four AI agents built to run a small office's front desk. The model decides; code gates every action, and every outbound message waits for the owner's approval."}</p>
+      <div className="agents">
+        {["Answer + book", "Chase paperwork", "Read documents", "Update clients"].map((a, k) => (
+          <span key={a} style={{ "--k": k }}><i />{a}</span>
+        ))}
+      </div>
+    </Link>
+  );
+}
+
+export function MlflowCell({ run, i = 4, to, line, style }) {
+  const { mlflow } = useLive();
+  return (
+    <LinkOr className="cell cell--mlflow" to={to} href={MLFLOW_PRS} style={{ "--i": i, ...style }}>
+      <div className="cell--top">
+        <span className="cell--name">MLflow</span>
+        <span className="pill">Open source</span>
+      </div>
+      {line && <p className="cell--text cell--line">{line}</p>}
+      <div className="mlflow--big"><CountUp run={run} to={mlflow.count} /> <span>PRs merged</span></div>
+      <ul className="prs">
+        {mlflow.prs.slice(0, 4).map((p) => (
+          <li key={p.n}><span className="check">✓</span><span className="pr--n">#{p.n}</span><span className="pr--t">{p.title}</span></li>
+        ))}
+      </ul>
+    </LinkOr>
+  );
+}
+
+export default function LiveBoard() {
+  const { yt } = useLive();
+  const [ref, run] = useInView();
   const [hacks] = useState(() => data.projects.filter((p) => p.categories.includes("Hackathons")));
   const [withDemo] = useState(() => hacks.filter((p) => p.live));
   const up = useDemoChecks(withDemo);
@@ -115,49 +195,9 @@ export default function LiveBoard() {
       </div>
 
       <div className="board">
-        <Link className="cell cell--shayaak" to="/?p=shayaak" style={{ "--i": 0 }}>
-          <div className="shot"><img src={byId.shayaak?.image} alt="Shayaak app" loading="lazy" /></div>
-          <div className="cell--body">
-            <div className="cell--top">
-              <span className="cell--name">Shayaak</span>
-              <span className="pill pill--live"><span className="live-dot" />Live on the App Store</span>
-            </div>
-            <p className="cell--text">A wellness app with an AI companion that calls 16 tools. Designed, built, shipped through App Store review and run solo, web and iOS.</p>
-            <div className="tags"><span>React</span><span>Swift</span><span>Node</span><span>Stripe + Apple IAP</span><span>250+ tests</span></div>
-          </div>
-        </Link>
-
-        <a className="cell cell--fund" href={FUND_SITE} target="_blank" rel="noopener noreferrer" style={{ "--i": 1 }}>
-          <div className="cell--top">
-            <span className="cell--name">Fund Lab</span>
-            <span className={`pill ${live ? "pill--live" : ""}`}>{live && <span className="live-dot" />}{live ? `Live · ${nice(fund.through)} close` : `As of ${nice(fund.through)}`}</span>
-          </div>
-          <p className="cell--eyebrow">Simulated $100M account, no real money. Picks made by my Rust research lab since {nice(fund.start)}.</p>
-          <div className="fund--big"><CountUp run={run} to={me} fmt={(x) => pct(x)} /> <span>since {nice(fund.start)}</span></div>
-          <div className="fund--chips">
-            <span className="chip">S&amp;P 500 {pct(spy, 2)}</span>
-            <span className="chip">Berkshire {pct(fund.brk[n - 1] - 1, 2)}</span>
-          </div>
-          <Race fund={fund} run={run} />
-          <div className="legend"><i className="lg lg--me" />Fund Lab <i className="lg lg--spy" />S&amp;P 500 <i className="lg lg--brk" />Berkshire</div>
-          <div className="cell--foot">
-            <span><b>{pct(fund.cagr)}/yr</b> backtest 2016–24 vs S&amp;P {pct(fund.spyCagr)} · {fund.versions} strategies tested · {fund.stocks.toLocaleString("en-US")} stocks daily</span>
-            <span className="cell--go">Open dashboard ↗</span>
-          </div>
-        </a>
-
-        <Link className="cell cell--kr" to="/?p=keepsrunning" style={{ "--i": 2 }}>
-          <div className="cell--top">
-            <span className="cell--name">Keeps Running</span>
-            <span className="pill">Founder</span>
-          </div>
-          <p className="cell--text">Four AI agents built to run a small office's front desk. The model decides; code gates every action, and every outbound message waits for the owner's approval.</p>
-          <div className="agents">
-            {["Answer + book", "Chase paperwork", "Read documents", "Update clients"].map((a, i) => (
-              <span key={a} style={{ "--k": i }}><i />{a}</span>
-            ))}
-          </div>
-        </Link>
+        <ShayaakCell />
+        <FundCell run={run} />
+        <KeepsRunningCell />
 
         <Link className="cell cell--yt" to="/?p=youtube-agent" style={{ "--i": 3 }}>
           <div className="cell--top">
@@ -170,18 +210,7 @@ export default function LiveBoard() {
           <div className="runs--legend"><span><i className="r--done" />published</span><span><i className="r--failed" />failed</span><span>one square per run</span></div>
         </Link>
 
-        <a className="cell cell--mlflow" href={MLFLOW_PRS} target="_blank" rel="noopener noreferrer" style={{ "--i": 4 }}>
-          <div className="cell--top">
-            <span className="cell--name">MLflow</span>
-            <span className="pill">Open source</span>
-          </div>
-          <div className="mlflow--big"><CountUp run={run} to={mlflow.count} /> <span>PRs merged</span></div>
-          <ul className="prs">
-            {mlflow.prs.slice(0, 4).map((p) => (
-              <li key={p.n}><span className="check">✓</span><span className="pr--n">#{p.n}</span><span className="pr--t">{p.title}</span></li>
-            ))}
-          </ul>
-        </a>
+        <MlflowCell run={run} />
 
         <div className="cell cell--hack" style={{ "--i": 5 }}>
           <div className="cell--top">

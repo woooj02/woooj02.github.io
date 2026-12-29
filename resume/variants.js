@@ -40,7 +40,7 @@ module.exports = (h) => {
       : "Engineered the full production stack solo: FastAPI, Together AI and Anthropic model providers, OCR-first " +
         "document pipeline, AWS SES/S3/SNS email ingestion, Stripe billing, a 45-case LLM evaluation suite, and 149 automated tests.",
   ]);
-  const caregiver = role("Care Giver", "R&A Home Care, Centennial, CO", "05/2024 – Present", [
+  const caregiver = role("Care Giver", "R&A Home Care, Centennial, CO", "05/2023 – Present", [
     "Deliver direct client services with strict documentation accuracy, schedule adherence, and care-plan compliance " +
     "under deadline-driven home-healthcare workflows.",
   ]);

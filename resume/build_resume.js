@@ -155,7 +155,7 @@ const children = [
     "Own the business end to end: product design, production operations on Linux (systemd, nginx, SSL, nightly S3 " +
     "backups), Stripe billing, and compliance-minded data handling (export and delete on request).",
   ]),
-  ...role("Care Giver", "R&A Home Care, Centennial, CO", "05/2023 – Present", [
+  ...role("Care Giver", "R&A Home Care, Centennial, CO", "05/2024 – Present", [
     "Deliver direct client care with strict documentation accuracy, schedule adherence and care-plan compliance.",
   ]),
   ...role("Teaching Assistant – Software Engineering", "University of Colorado Denver", "09/2023 – 12/2023", [

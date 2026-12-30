@@ -608,6 +608,23 @@
       "short": "Transformers: integer logit_bias"
     },
     {
+      "id": "transformers-51288",
+      "title": "Return 404 instead of 500 for a model that doesn't exist in transformers serve",
+      "kicker": "huggingface/transformers · Merged Dec 30, 2026",
+      "summary": "Upstream fix: transformers serve answers an unknown model id with HTTP 404.",
+      "description": "Found that transformers serve answered a mistyped or unknown model id with a bare HTTP 500, which OpenAI clients treat as a server fault and retry three times. Made it return a 404 with a clear error, with a regression test. Approved and merged by a Transformers maintainer (Dec 2026).",
+      "tags": [],
+      "categories": [
+        "Open Source"
+      ],
+      "color": "#ff9d00",
+      "status": "Merged",
+      "repo": "huggingface/transformers",
+      "github": "https://github.com/huggingface/transformers/pull/51288",
+      "githubLabel": "View PR",
+      "short": "Transformers: 404 for unknown model"
+    },
+    {
       "id": "bee-cli-python",
       "title": "bee-cli-python — Python client for the Bee wearable",
       "kicker": "woooj02/bee-cli-python · Author",

@@ -591,6 +591,23 @@
       "short": "MLflow: async Groq traces"
     },
     {
+      "id": "transformers-51275",
+      "title": "Accept integer logit_bias values in transformers serve /v1/chat/completions",
+      "kicker": "huggingface/transformers · Merged Dec 30, 2026",
+      "summary": "Upstream fix: transformers serve now accepts OpenAI-style integer logit_bias.",
+      "description": "Found that transformers serve failed every request whose logit_bias used integer values, the format OpenAI documents (e.g. {\"50256\": -100}): non-streaming requests got HTTP 400 and streaming ones an error event. Fixed it by converting the bias values to floats when building the generation arguments, with a regression test. Approved and merged by a Transformers maintainer (Dec 2026).",
+      "tags": [],
+      "categories": [
+        "Open Source"
+      ],
+      "color": "#ff9d00",
+      "status": "Merged",
+      "repo": "huggingface/transformers",
+      "github": "https://github.com/huggingface/transformers/pull/51275",
+      "githubLabel": "View PR",
+      "short": "Transformers: integer logit_bias"
+    },
+    {
       "id": "bee-cli-python",
       "title": "bee-cli-python — Python client for the Bee wearable",
       "kicker": "woooj02/bee-cli-python · Author",

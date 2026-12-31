@@ -15,7 +15,7 @@ const pages = [
   { route: "/projects", description: "Shipped products, hackathon builds and open-source work by Aryan Neopane, with code and live demos." },
   { route: "/about", description: "Aryan Neopane: B.S. Computer Science, MLflow contributor, founder of Keeps Running. Open to software, data and AI roles in Denver or remote." },
   { route: "/blog", description: "Notes from building and running my own systems." },
-  { route: "/hire", description: "Freelance automation work through Keeps Running LLC, Aurora, CO." },
+  { route: "/freelance", description: "Open for freelance work: automations, internal tools and websites at fixed prices from $300, or $65 an hour. Aryan Neopane, Denver metro." },
   { route: "/contact", description: "Email, GitHub and LinkedIn for Aryan Neopane, software engineer in Denver, CO." },
 ].map((p) => ({ ...p, title: TITLES[p.route] }));
 posts.forEach((p) => pages.push({ route: `/blog/${p.slug}`, title: `${p.title} — Aryan Neopane`, description: p.summary }));
@@ -44,6 +44,11 @@ pages.forEach(({ route, title, description, image, noindex }) => {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
 });
+
+// The page's old address.
+fs.mkdirSync(path.join(build, "hire"), { recursive: true });
+fs.writeFileSync(path.join(build, "hire", "index.html"),
+  `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${SITE}/freelance/"><meta http-equiv="refresh" content="0; url=/freelance/"><a href="/freelance/">Freelance work is here now</a>\n`);
 
 fs.writeFileSync(path.join(build, "404.html"), swap(shell, /(<link rel="canonical" href=")[^"]*(")/, `${SITE}/`));
 const urls = [`${SITE}/`, ...pages.filter((p) => !p.noindex).map((p) => `${SITE}${p.route}/`)];

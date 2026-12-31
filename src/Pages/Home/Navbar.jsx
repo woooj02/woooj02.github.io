@@ -6,7 +6,7 @@ const navLinks = [
   { label: "Projects", to: "/projects" },
   { label: "About", to: "/about" },
   { label: "Blog", to: "/blog" },
-  { label: "Freelance", to: "/hire" },
+  { label: "Freelance", to: "/freelance" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -19,7 +19,7 @@ function Navbar() {
   const { pathname } = useLocation();
   const focus = currentFocus(pathname);
   const resume = focus ? FOCUS[focus].resume : "/resume.pdf";
-  const links = focus ? navLinks.filter((l) => l.to !== "/hire") : navLinks;
+  const links = focus ? navLinks.filter((l) => l.to !== "/freelance") : navLinks;
 
   useEffect(() => {
     const handleResize = () => { if (window.innerWidth > 900) closeMenu(); };

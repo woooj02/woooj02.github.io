@@ -1,6 +1,6 @@
 import "./App.css";
 import React, { useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import TITLES from "./titles.json";
 import Navbar from "./Pages/Home/Navbar";
 import Home from "./Pages/Home/Homescreen";
@@ -8,7 +8,7 @@ import Gallery from "./Pages/Home/Gallery";
 import AboutMe from "./Pages/Home/AboutMe";
 import Blog from "./Pages/Home/Blog";
 import ContactMe from "./Pages/Home/ContactMe";
-import Hire from "./Pages/Home/Hire";
+import Freelance from "./Pages/Freelance";
 import Footer from "./Pages/Home/Footer";
 import BlogPost from "./Pages/Blog/Post";
 import FocusPage from "./Pages/Focus/FocusPage";
@@ -38,7 +38,8 @@ function App() {
           <Route path="/about" element={<main className="page"><AboutMe /></main>} />
           <Route path="/blog" element={<main className="page"><Blog /></main>} />
           <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/hire" element={<main className="page"><Hire /></main>} />
+          <Route path="/freelance" element={<main className="page"><Freelance /></main>} />
+          <Route path="/hire" element={<Navigate to="/freelance" replace />} />
           <Route path="/contact" element={<main className="page"><ContactMe /></main>} />
           {Object.keys(FOCUS).map((id) => (
             <Route key={id} path={`/${id}`} element={<FocusPage id={id} />} />

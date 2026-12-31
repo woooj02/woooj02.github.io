@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useLive, pct } from "./live";
 
 export default function HeroSection() {
-  const { fund, mlflow, yt } = useLive();
+  const { fund, oss, yt } = useLive();
   const n = fund.me.length;
   return (
     <section id="heroSection" className="hero--section">
@@ -29,7 +29,7 @@ export default function HeroSection() {
         <span className="hero--live-item">Shayaak on the App Store</span>
         <span className="hero--live-item">Fund Lab (simulated) <b className={fund.me[n - 1] >= fund.spy[n - 1] ? "up" : "down"}>{pct(fund.me[n - 1] - 1)}</b> vs S&amp;P {pct(fund.spy[n - 1] - 1)}</span>
         <span className="hero--live-item"><b>{yt.views.toLocaleString("en-US")}</b> views on autopilot</span>
-        <span className="hero--live-item"><b>{mlflow.count}</b> PRs merged into MLflow</span>
+        <span className="hero--live-item"><b>{oss.count}</b> PRs merged into MLflow and Transformers</span>
       </a>
     </section>
   );

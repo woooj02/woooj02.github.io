@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const highlights = [
   { value: "730+ videos, unattended", detail: "910K+ views on 4 channels since May 2026, 97% of runs succeed", to: "/projects?p=youtube-agent" },
   { value: "Live on the App Store", detail: "Shayaak, built and operated solo", href: "https://apps.apple.com/us/app/shayaak/id6790666246" },
-  { value: "4 PRs merged into MLflow", detail: "Upstream tracing fixes and features", href: "https://github.com/mlflow/mlflow/pulls?q=is%3Apr+author%3Awoooj02+is%3Amerged" },
+  { value: "6 PRs merged upstream", detail: "4 in MLflow, 2 in Hugging Face Transformers", to: "/projects?c=Open Source" },
   { value: "10 hackathon builds", detail: "Oct–Dec 2026, for PayPal, NVIDIA, OpenCV and QNX events", to: "/projects?c=Hackathons" },
 ];
 

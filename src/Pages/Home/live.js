@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 
 const FUND_URL = "https://stock-terminal.keepsrunning.com/dash.json";
 const YT_URL = "https://keepsrunning.com/stats.json";
-const MLFLOW_URL = "https://api.github.com/search/issues?q=repo:mlflow/mlflow+is:pr+is:merged+author:woooj02&sort=created&order=desc";
+// Merged pull requests in other people's projects.
+const PRS_URL = "https://api.github.com/search/issues?q=repo:mlflow/mlflow+repo:huggingface/transformers+is:pr+is:merged+author:woooj02&sort=created&order=desc";
 export const FUND_SITE = "https://stock-terminal.keepsrunning.com";
-export const MLFLOW_PRS = "https://github.com/mlflow/mlflow/pulls?q=is%3Apr+author%3Awoooj02+is%3Amerged";
+export const MERGED_PRS = "https://github.com/search?q=repo%3Amlflow%2Fmlflow+repo%3Ahuggingface%2Ftransformers+is%3Apr+is%3Amerged+author%3Awoooj02&type=pullrequests";
 
 // last known values (Dec 22, 2026), shown until the live ones arrive
 const FALLBACK = {
@@ -24,13 +25,15 @@ const FALLBACK = {
     ideas: 19,
     up: 234,
   },
-  mlflow: {
-    count: 4,
+  oss: {
+    count: 6,
     prs: [
-      { n: 28607, at: "2026-12-11", title: "Record async Groq calls in mlflow.groq.autolog() traces" },
-      { n: 28142, at: "2026-12-07", title: "Record streaming chat completions in mlflow.mistral.autolog() traces" },
-      { n: 27287, at: "2026-11-25", title: "Record streaming chat completions in mlflow.groq.autolog() traces" },
-      { n: 26959, at: "2026-11-16", title: "Record tool definitions passed as Mistral SDK models in mlflow.mistral traces" },
+      { n: 51288, repo: "Transformers", at: "2026-12-30", title: "Return 404 instead of 500 for a model that doesn't exist" },
+      { n: 51275, repo: "Transformers", at: "2026-12-30", title: "Accept integer logit_bias values in /v1/chat/completions" },
+      { n: 28607, repo: "MLflow", at: "2026-12-11", title: "Record async Groq calls in mlflow.groq.autolog() traces" },
+      { n: 28142, repo: "MLflow", at: "2026-12-07", title: "Record streaming chat completions in mlflow.mistral.autolog() traces" },
+      { n: 27287, repo: "MLflow", at: "2026-11-25", title: "Record streaming chat completions in mlflow.groq.autolog() traces" },
+      { n: 26959, repo: "MLflow", at: "2026-11-16", title: "Record tool definitions passed as Mistral SDK models in mlflow.mistral traces" },
     ],
   },
   yt: { since: "13 May 2026", published: 733, runs: 752, views: 910890, channels: 4, success: 97.7, statuses: [] },
@@ -42,10 +45,10 @@ let pending = null;
 const listeners = new Set();
 
 async function load() {
-  const out = { ...FALLBACK, fund: { ...FALLBACK.fund }, mlflow: { ...FALLBACK.mlflow } };
+  const out = { ...FALLBACK, fund: { ...FALLBACK.fund }, oss: { ...FALLBACK.oss } };
   const [f, m, y] = await Promise.allSettled([
     fetch(FUND_URL, { cache: "no-store" }).then((r) => r.json()),
-    fetch(MLFLOW_URL).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
+    fetch(PRS_URL).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
     fetch(YT_URL, { cache: "no-store" }).then((r) => r.json()),
   ]);
   if (y.status === "fulfilled" && y.value?.published) {
@@ -71,9 +74,14 @@ async function load() {
     out.live = true;
   }
   if (m.status === "fulfilled" && m.value?.items) {
-    out.mlflow = {
+    out.oss = {
       count: m.value.total_count,
-      prs: m.value.items.map((i) => ({ n: i.number, at: (i.closed_at || "").slice(0, 10), title: i.title.replace(/`/g, "") })),
+      prs: m.value.items.map((i) => ({
+        n: i.number,
+        repo: i.repository_url.endsWith("/transformers") ? "Transformers" : "MLflow",
+        at: (i.closed_at || "").slice(0, 10),
+        title: i.title.replace(/`/g, "").replace(/^\[\w+\] /, ""),
+      })).sort((a, b) => b.at.localeCompare(a.at) || b.n - a.n),
     };
   }
   return out;

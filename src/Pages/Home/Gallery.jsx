@@ -76,7 +76,7 @@ function Tile({ item, typeHeight, onOpen, line }) {
 }
 
 // Old project ids that were folded into another project; their links open the merged one.
-const ALIAS = { "market-terminal": "fund-lab" };
+const ALIAS = { "market-terminal": "fund-lab", mlflow: "oss" };
 
 // The six projects shown on the home page; /projects has all of them.
 const HOME_PICKS = ["shayaak", "woundtrace", "sandbox-city", "interleave", "waive", "keepsrunning"];

@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import WorkBoard from "./WorkBoard";
 import experience from "../../data/experience";
-import { FOCUS, MLFLOW_GROUP } from "./focus";
+import { FOCUS, OSS_GROUP } from "./focus";
 
 export default function FocusPage({ id }) {
   const f = FOCUS[id];
@@ -34,7 +34,7 @@ export default function FocusPage({ id }) {
         </ul>
       </section>
 
-      <WorkBoard ids={f.projects} lines={f.lines} stats={f.stats} extra={[MLFLOW_GROUP]} />
+      <WorkBoard ids={f.projects} lines={f.lines} stats={f.stats} extra={[OSS_GROUP]} />
 
       <section className="focus--about">
         <div className="focus--skills">

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import data from "../../data/index.json";
-import { useLive, pct, nice, compact, FUND_SITE, MLFLOW_PRS } from "./live";
+import { useLive, pct, nice, compact, FUND_SITE, MERGED_PRS } from "./live";
 
 const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -159,19 +159,19 @@ export function KeepsRunningCell({ i = 2, to = "/?p=keepsrunning", text, style }
   );
 }
 
-export function MlflowCell({ run, i = 4, to, line, style }) {
-  const { mlflow } = useLive();
+export function OssCell({ run, i = 4, to, line, style }) {
+  const { oss } = useLive();
   return (
-    <LinkOr className="cell cell--mlflow" to={to} href={MLFLOW_PRS} style={{ "--i": i, ...style }}>
+    <LinkOr className="cell cell--oss" to={to} href={MERGED_PRS} style={{ "--i": i, ...style }}>
       <div className="cell--top">
-        <span className="cell--name">MLflow</span>
-        <span className="pill">Open source</span>
+        <span className="cell--name">Open source</span>
+        <span className="pill">MLflow + Transformers</span>
       </div>
       {line && <p className="cell--text cell--line">{line}</p>}
-      <div className="mlflow--big"><CountUp run={run} to={mlflow.count} /> <span>PRs merged</span></div>
+      <div className="oss--big"><CountUp run={run} to={oss.count} /> <span>PRs merged</span></div>
       <ul className="prs">
-        {mlflow.prs.slice(0, 4).map((p) => (
-          <li key={p.n}><span className="check">✓</span><span className="pr--n">#{p.n}</span><span className="pr--t">{p.title}</span></li>
+        {oss.prs.slice(0, 6).map((p) => (
+          <li key={p.n}><span className="check">✓</span><span className="pr--n">#{p.n}</span><span className="pr--t"><b>{p.repo}</b> {p.title}</span></li>
         ))}
       </ul>
     </LinkOr>
@@ -191,7 +191,7 @@ export default function LiveBoard() {
       <div className="board--header">
         <p className="section--eyebrow"><span className="live-dot" aria-hidden="true" /> Running right now</p>
         <h2 className="section--heading">Not screenshots. Live systems.</h2>
-        <p className="section--sub">The Fund Lab, video and MLflow numbers load straight from the source each time you open this page.</p>
+        <p className="section--sub">The Fund Lab, video and open source numbers load straight from the source each time you open this page.</p>
       </div>
 
       <div className="board">
@@ -210,7 +210,7 @@ export default function LiveBoard() {
           <div className="runs--legend"><span><i className="r--done" />published</span><span><i className="r--failed" />failed</span><span>one square per run</span></div>
         </Link>
 
-        <MlflowCell run={run} />
+        <OssCell run={run} />
 
         <div className="cell cell--hack" style={{ "--i": 5 }}>
           <div className="cell--top">

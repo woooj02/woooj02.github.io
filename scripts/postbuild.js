@@ -13,7 +13,7 @@ const FOCUS = require("../src/data/focus.json");
 
 const pages = [
   { route: "/projects", description: "Shipped products, hackathon builds and open-source work by Aryan Neopane, with code and live demos." },
-  { route: "/about", description: "Aryan Neopane: B.S. Computer Science, MLflow contributor, founder of Keeps Running. Open to software, data and AI roles in Denver or remote." },
+  { route: "/about", description: "Aryan Neopane: B.S. Computer Science, MLflow and Transformers contributor, founder of Keeps Running. Open to software, data and AI roles in Denver or remote." },
   { route: "/blog", description: "Notes from building and running my own systems." },
   { route: "/freelance", description: "Open for freelance work: automations, internal tools and websites at fixed prices from $300, or $65 an hour. Aryan Neopane, Denver metro." },
   { route: "/contact", description: "Email, GitHub and LinkedIn for Aryan Neopane, software engineer in Denver, CO." },

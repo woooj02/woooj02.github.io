@@ -6,7 +6,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import data from "../../data/index.json";
 import ProjectModal from "../Home/ProjectModal";
 import { shortTitle, inkFor } from "../Home/Gallery";
-import { useInView, ShayaakCell, FundCell, KeepsRunningCell, MlflowCell } from "../Home/LiveBoard";
+import { useInView, ShayaakCell, FundCell, KeepsRunningCell, OssCell } from "../Home/LiveBoard";
 
 const ALIAS = { "market-terminal": "fund-lab" };
 const WIDE = new Set(["shayaak"]);
@@ -71,7 +71,7 @@ export default function WorkBoard({ ids, lines = {}, stats = {}, extra = [] }) {
           if (id === "shayaak") return <ShayaakCell key={id} i={k} to="?p=shayaak" text={line} style={style} />;
           if (id === "fund-lab") return <FundCell key={id} run={run} i={k} line={line} style={style} />;
           if (id === "keepsrunning") return <KeepsRunningCell key={id} i={k} to="?p=keepsrunning" text={line} style={style} />;
-          if (id === "mlflow") return <MlflowCell key={id} run={run} i={k} to="?p=mlflow" line={line} style={style} />;
+          if (id === "oss") return <OssCell key={id} run={run} i={k} to="?p=oss" line={line} style={style} />;
           const p = find(id);
           return p ? <ProjectCell key={id} p={p} line={line} stat={stats[id]} i={k} style={style} /> : null;
         })}

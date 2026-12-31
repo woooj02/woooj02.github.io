@@ -28,18 +28,18 @@ export function currentFocus(pathname) {
   } catch (e) { return null; }
 }
 
-// One tile for all four merged MLflow PRs; its modal lists each one with a link.
-const prs = data.projects.filter((p) => p.id.startsWith("mlflow-"));
-export const MLFLOW_GROUP = {
-  id: "mlflow",
-  title: "MLflow — Four Merged PRs to LLM Tracing",
-  short: "MLflow: 4 merged PRs",
-  kicker: "Open source · mlflow/mlflow · Nov–Dec 2026",
+// One tile for every merged upstream PR; its modal lists each one with a link.
+const prs = data.projects.filter((p) => /^(mlflow|transformers)-/.test(p.id)).reverse();
+export const OSS_GROUP = {
+  id: "oss",
+  title: "Open source: six merged PRs to MLflow and Transformers",
+  short: "Open source: 6 merged PRs",
+  kicker: "mlflow/mlflow and huggingface/transformers · Nov–Dec 2026",
   color: "#0f62fe",
-  summary: "Four pull requests merged into MLflow's tracing for the Mistral and Groq SDKs, each after maintainer review.",
+  summary: "Four pull requests merged into MLflow's tracing and two into Hugging Face Transformers, each after maintainer review.",
   description:
-    "MLflow's autolog for Mistral and Groq dropped tool definitions from traces and recorded little or nothing for streaming and async calls. I wrote each fix with regression tests, and all four PRs were merged after maintainer review between November 16 and December 11, 2026.",
-  tags: ["Python", "MLflow tracing", "Mistral SDK", "Groq SDK", "pytest"],
+    "MLflow's autolog for Mistral and Groq dropped tool definitions from traces and recorded little or nothing for streaming and async calls. Transformers' server failed requests with integer logit_bias values and answered an unknown model with a 500. I wrote each fix with regression tests, and maintainers merged all six between November 16 and December 30, 2026.",
+  tags: ["Python", "MLflow tracing", "Transformers", "Mistral SDK", "Groq SDK", "pytest"],
   categories: ["Open Source"],
-  items: prs.map((p) => ({ ...p, summary: `${p.kicker.replace("mlflow/mlflow · ", "")}. ${p.summary}`, linkLabel: "PR ↗" })),
+  items: prs.map((p) => ({ ...p, summary: `${p.kicker.replace("mlflow/mlflow", "MLflow").replace("huggingface/transformers", "Transformers")}. ${p.summary}`, linkLabel: "PR ↗" })),
 };

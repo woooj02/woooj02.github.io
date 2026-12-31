@@ -23,7 +23,7 @@
       ],
       [
         "4",
-        "PRs merged into MLflow"
+        "PRs merged into MLflow and Transformers"
       ]
     ],
     "projects": [
@@ -32,7 +32,7 @@
       "interleave",
       "fund-lab",
       "sandbox-city",
-      "mlflow"
+      "oss"
     ],
     "lines": {
       "shayaak": "Shipped through App Store review and run solo on my own Linux server, with 250+ backend tests",
@@ -40,7 +40,7 @@
       "interleave": "C++17 on QNX 8.0: replays a known automotive timing bug 20 of 20 times",
       "fund-lab": "Rust system running 24/7 on my own server, plus a Python and FastAPI web terminal",
       "sandbox-city": "Crash-safe payment journal: a test kills the process mid-capture and the customer is charged exactly once",
-      "mlflow": "Four PRs merged into a large Python codebase after maintainer review, each with regression tests"
+      "oss": "Four PRs merged into MLflow and two into Transformers after maintainer review, each with regression tests"
     },
     "skills": [
       {
@@ -105,17 +105,17 @@
     ],
     "resume": "/resume-swe.pdf",
     "og": "/og-swe.png",
-    "ogLine": "Shayaak on the App Store · 250+ backend tests · 4 PRs merged into MLflow"
+    "ogLine": "Shayaak on the App Store · 250+ backend tests · 6 PRs merged into MLflow and Transformers"
   },
   "ai": {
     "title": "Aryan Neopane — AI Engineer, Denver",
-    "description": "AI engineer in Denver who builds agents where plain code checks every action, tests them with scored evals, and has four pull requests merged into MLflow's tracing.",
+    "description": "AI engineer in Denver who builds agents where plain code checks every action, tests them with scored evals, and has six pull requests merged into MLflow and Hugging Face Transformers.",
     "eyebrow": "AI engineer · Denver, CO or remote · U.S. citizen · Open to full-time roles",
     "headline": [
       "The model decides.",
       "Code checks."
     ],
-    "intro": "I'm Aryan. I build AI agents where plain code checks what the model wants to do before it happens. I test them with scored evals, and four of my pull requests are merged into MLflow's tracing.",
+    "intro": "I'm Aryan. I build AI agents where plain code checks what the model wants to do before it happens. I test them with scored evals, and six of my pull requests are merged into MLflow and Hugging Face Transformers.",
     "facts": [
       [
         "45 of 45",
@@ -131,12 +131,12 @@
       ],
       [
         "4",
-        "PRs merged into MLflow"
+        "PRs merged into MLflow and Transformers"
       ]
     ],
     "projects": [
       "keepsrunning",
-      "mlflow",
+      "oss",
       "shayaak",
       "waive",
       "sandbox-city",
@@ -144,7 +144,7 @@
     ],
     "lines": {
       "keepsrunning": "The model decides and code gates every action; 45 of 45 scored eval cases pass",
-      "mlflow": "Fixed how MLflow traces Mistral and Groq calls: tool definitions, streaming and async",
+      "oss": "Fixed how MLflow traces Mistral and Groq calls, and two request errors in the Transformers server",
       "shayaak": "16-tool agent layer: the model decides, deterministic server code executes",
       "waive": "Nemotron writes each policy as formal logic; the Z3 prover checks it against state law",
       "sandbox-city": "Tests an agent against 16 attack cases, then enforces the winning rulebook at checkout",
@@ -209,7 +209,7 @@
     ],
     "resume": "/resume-ai.pdf",
     "og": "/og-ai.png",
-    "ogLine": "45 of 45 scored eval cases · 16-tool agent layer · 4 PRs merged into MLflow"
+    "ogLine": "45 of 45 scored eval cases · 16-tool agent layer · 6 PRs merged into MLflow and Transformers"
   },
   "data": {
     "title": "Aryan Neopane — Data Science and Machine Learning, Denver",
@@ -241,7 +241,7 @@
     "projects": [
       "woundtrace",
       "fund-lab",
-      "mlflow",
+      "oss",
       "supply-chain",
       "lumen",
       "job-agent"
@@ -249,7 +249,7 @@
     "lines": {
       "woundtrace": "PyTorch segmenter: Dice 0.82 on 200 expert-annotated photos, zero false outlines on 1,378 healthy-foot photos",
       "fund-lab": "160 strategy versions with luck-adjusted scores, every idea re-checked on data it never saw",
-      "mlflow": "Four merged PRs to the tracing in MLflow, the open-source ML platform",
+      "oss": "Four merged PRs to the tracing in MLflow and two to the server in Hugging Face Transformers",
       "supply-chain": "Four anomaly detectors combined; Holt-Winters and ARIMA forecasts checked against holdouts",
       "lumen": "Leak-free, cross-validated AutoML and Isolation Forest screening on any dataset",
       "job-agent": "Listings from 6 job-board APIs, scored by an LLM with hard-rejection guardrails"
